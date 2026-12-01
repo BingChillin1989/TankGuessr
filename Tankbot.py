@@ -46,10 +46,16 @@ def load_tanks() -> list[dict]:
 
     valid = []
     for tank in tanks:
-        if (IMAGE_DIR / tank["image"]).exists():
+        names = tank.get("images") or [tank["image"]]  # supports the old format too
+        existing = [n for n in names if (IMAGE_DIR / n).exists()]
+
+        for n in names:
+            if n not in existing:
+                print(f"Warning: image missing for {tank['name']}: {n}")
+
+        if existing:
+            tank["images"] = existing  # keep only files that really exist
             valid.append(tank)
-        else:
-            print(f"Warning: image missing for {tank['name']}: {tank['image']}")
     return valid
 
 
@@ -109,7 +115,7 @@ class RevealView(discord.ui.View):
         super().__init__(timeout=None)
         self.tank = tank
         self.channel = channel
-        self.image_path = IMAGE_DIR / tank["image"]
+        self.image_path = IMAGE_DIR / random.choice(tank["images"])
         self.stage = 0
         self.message = None
         self.started_at = None
