@@ -1,0 +1,23 @@
+[
+  {
+    "name": "IS-7",
+    "image": "IS-7.jpg",
+    "aliases": ["IS7", "Object 260"],
+    "nation": "USSR",
+    "type": "Heavy tank"
+  },
+  {
+    "name": "KV-1",
+    "image": "KV-1.jpg",
+    "aliases": ["KV1", "Kliment Voroshilov-1"],
+    "nation": "USSR",
+    "type": "Heavy tank"
+  },
+  {
+    "name": "T-34-85",
+    "image": "T-34-85.jpg",
+    "aliases": ["T-34/85", "T34/85"],
+    "nation": "USSR",
+    "type": "Medium tank"
+  }
+]
