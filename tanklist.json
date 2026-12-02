@@ -1,0 +1,82 @@
+[
+  {
+    "name": "IS-7",
+    "images": ["is-7.jpg"],
+    "aliases": ["Object 260"],
+    "nation": "USSR",
+    "type": "Heavy Tank",
+    "era": "ColdWar"
+  },
+  {
+    "name": "KV-1",
+    "images": ["kv-1.jpg"],
+    "aliases": ["Kliment Voroshilov-1"],
+    "nation": "USSR",
+    "type": "Heavy Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-34-85",
+    "images": ["t-34-85.jpg"],
+    "aliases": ["T-34/85", "T34/85"],
+    "nation": "USSR",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Tiger 1",
+    "images": ["tiger1.jpg", "tiger1_1.jpeg", "tiger1_2.png", "tiger1_3.jpg", "tiger1_4.jpg"],
+    "aliases": ["Tiger I", "Tiger E", "Pz.Kpfw.6", "Pz.Kpfw.VI", "Panzerkampfwagen VI", "Panzerkampfwagen 6"],
+    "nation": "Germany",
+    "type": "Heavy Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-60",
+    "images": ["t-60.jpg"],
+    "aliases": [],
+    "nation": "USSR",
+    "type": "Light Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "TACAM T-60",
+    "images": ["tacamt-60.jpg", "tacamt-60_1.jpg"],
+    "aliases": [],
+    "nation": "Romania",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer 4 D",
+    "images": ["panzer4d.jpg"],
+    "aliases": ["panzerkampfwagen IV D", "panzerkampfwagen 4 D", "pz IV D", "pz 4 D"],
+    "nation": "Germany",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer 4 G",
+    "images": ["panzer4g.jpg"],
+    "aliases": ["panzerkampfwagen IV G", "panzerkampfwagen 4 G", "pz IV G", "pz 4 G"],
+    "nation": "Germany",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer 4 H",
+    "images": ["panzer4h.jpg", "panzer4h_1.jpg", "panzer4h_2.jpg"],
+    "aliases": ["panzerkampfwagen IV H", "panzerkampfwagen 4 H", "pz IV H", "pz 4 H"],
+    "nation": "Germany",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer 4 J",
+    "images": ["panzer4j.jpg"],
+    "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J"],
+    "nation": "Germany",
+    "type": "Medium Tank",
+    "era": "WW2"
+  }
+]
