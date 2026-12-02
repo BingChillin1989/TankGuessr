@@ -32,11 +32,67 @@
     "era": "WW2"
   },
   {
-    "name": "Tiger 1",
+    "name": "Sd.Kfz.234/4",
+    "images": ["pakwagen.JPG"],
+    "aliases": ["pakwagen", "pakwagen puma", "SCHWERER PANZERSPÄHWAGEN 7,5 CENTIMETER SONDERKRAFTFAHRZEUG 234/4 PANZERABWEHRKANONEN WAGEN"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
+    "name": "Sd.Kfz.234/2",
+    "images": ["puma.jpg", "pumadrift.jpg"],
+    "aliases": ["puma"],
+    "nation": "Germany",
+    "type": "Light Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Panther D",
+    "images": ["pantherd.jpg"],
+    "aliases": ["Panzerkampfwagen V Ausf.D", "Panzerkampfwagen 5 Ausf.D", "Pz.Kpfw.5 D", "Pz.Kpfw.V D"],
+    "nation": "Germany",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Panther G",
+    "images": ["pantherg.jpg", "pantherg_1.jpg"],
+    "aliases": ["Panzerkampfwagen V Ausf.G", "Panzerkampfwagen 5 Ausf.G", "Pz.Kpfw.5 D", "Pz.Kpfw.V D"],
+    "nation": "Germany",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Jagdpanther",
+    "images": ["jagdpanther.jpg", "jagdpanther_1.jpg", "jagdpanther_2.png", "jagdpanther_3.jpeg"],
+    "aliases": ["Panzerkampfwagen V D", "Panzerkampfwagen 5 D"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
+    "name": "Tiger I",
     "images": ["tiger1.jpg", "tiger1_1.jpeg", "tiger1_2.png", "tiger1_3.jpg", "tiger1_4.jpg"],
-    "aliases": ["Tiger I", "Tiger E", "Pz.Kpfw.6", "Pz.Kpfw.VI", "Panzerkampfwagen VI", "Panzerkampfwagen 6"],
+    "aliases": ["Tiger 1", "Tiger E", "Pz.Kpfw.6", "Pz.Kpfw.VI", "Panzerkampfwagen VI", "Panzerkampfwagen 6"],
     "nation": "Germany",
     "type": "Heavy Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Tiger II",
+    "images": ["tiger2.jpg", "tiger2_1.jpg", "tiger2_2.png", "tiger2_3.jpg"],
+    "aliases": ["Tiger 2", "tiger B", "Königstiger", "Konigstiger", "king tiger", "Pz.Kpfw.6 Ausf.B", "Pz.Kpfw.VI Ausf.B", "Panzerkampfwagen VI Ausf.B", "Panzerkampfwagen 6 Ausf.B"],
+    "nation": "Germany",
+    "type": "Heavy Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Jagdtiger",
+    "images": ["jagdtiger.jpg", "jagdtiger_1.jpg", "jagdtiger_2.jpg"],
+    "aliases": ["panzerjäger tiger ausf.B", "panzerjager tiger ausf.B"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
     "era": "WW2"
   },
   {
@@ -56,35 +112,75 @@
     "era": "WW2"
   },
   {
-    "name": "Panzer 4 D",
+    "name": "StuG III F",
+    "images": ["stug3f.jpg", "stug3f_1.png"],
+    "aliases": ["stug 3 F", "sturmgeschütz 3 F", "sturmgeschütz III F", "sturmgeschutz 3 F", "sturmgeschutz III F"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
+    "name": "StuG III G",
+    "images": ["stug3g.jpg"],
+    "aliases": ["stug 3 G", "sturmgeschütz 3 G", "sturmgeschütz III G", "sturmgeschutz 3 G", "sturmgeschutz III G"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
+    "name": "StuG IV",
+    "images": ["stug4.jpg"],
+    "aliases": ["stug 4", "sturmgeschütz 4", "sturmgeschütz IV", "sturmgeschutz 4", "sturmgeschutz IV"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer IV D",
     "images": ["panzer4d.jpg"],
-    "aliases": ["panzerkampfwagen IV D", "panzerkampfwagen 4 D", "pz IV D", "pz 4 D"],
+    "aliases": ["panzerkampfwagen IV D", "panzerkampfwagen 4 D", "pz IV D", "pz 4 D", "panzer 4 D"],
     "nation": "Germany",
     "type": "Medium Tank",
     "era": "WW2"
   },
   {
-    "name": "Panzer 4 G",
+    "name": "Panzer IV G",
     "images": ["panzer4g.jpg"],
-    "aliases": ["panzerkampfwagen IV G", "panzerkampfwagen 4 G", "pz IV G", "pz 4 G"],
+    "aliases": ["panzerkampfwagen IV G", "panzerkampfwagen 4 G", "pz IV G", "pz 4 G", "panzer 4 G"],
     "nation": "Germany",
     "type": "Medium Tank",
     "era": "WW2"
   },
   {
-    "name": "Panzer 4 H",
-    "images": ["panzer4h.jpg", "panzer4h_1.jpg", "panzer4h_2.jpg"],
-    "aliases": ["panzerkampfwagen IV H", "panzerkampfwagen 4 H", "pz IV H", "pz 4 H"],
+    "name": "Panzer IV H",
+    "images": ["panzer4h.jpg", "panzer4h_2.jpg"],
+    "aliases": ["panzerkampfwagen IV H", "panzerkampfwagen 4 H", "pz IV H", "pz 4 H", "panzer 4 H"],
     "nation": "Germany",
     "type": "Medium Tank",
     "era": "WW2"
   },
   {
-    "name": "Panzer 4 J",
+    "name": "Panzer IV J",
     "images": ["panzer4j.jpg"],
-    "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J"],
+    "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J", "panzer 4 J"],
     "nation": "Germany",
     "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "Jagdpanzer IV",
+    "images": ["jgpz4.jpg", "jgpz4_1.png"],
+    "aliases": ["jgpz IV", "jgpz 4", "jagdpanzer 4"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
+    "name": "Jagdpanzer 38(t)",
+    "images": ["hetzer.jpg", "hetzer_1.jpg", "hetzer_2.jpg"],
+    "aliases": ["hetzer", "tutel", "jgpz 38(t)"],
+    "nation": "Germany",
+    "type": "Tank Destroyer",
     "era": "WW2"
   },
   {
@@ -136,6 +232,14 @@
     "era": "Cold War"
   },
   {
+    "name": "SU-76I",
+    "images": ["su-76i.jpeg", "su-76i_1.jpg"],
+    "aliases": [],
+    "nation": "USSR",
+    "type": "Tank Destroyer",
+    "era": "WW2"
+  },
+  {
     "name": "T-43",
     "images": ["t-43.jpg"],
     "aliases": ["Chubby T-34"],
@@ -145,7 +249,7 @@
   },
   {
     "name": "T-44",
-    "images": ["t-44.png", "t-44_1.jpg", "t-44_1.jpg"],
+    "images": ["t-44.jpg", "t-44_1.jpg", "t-44_1.jpg"],
     "aliases": [],
     "nation": "USSR",
     "type": "Medium Tank",
