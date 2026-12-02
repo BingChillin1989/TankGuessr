@@ -24,5 +24,8 @@ WARNING_TIMES = [30, 10]    # post a warning when this many seconds are left
 STAGE_POINTS = [50, 40, 30, 20, 10]
 MAX_SPEED_BONUS = 30
 
+AUTOPLAY_DELAY = 5      # seconds between a round ending and the next one starting
+AUTOPLAY_MAX_IDLE = 3   # stop autoplay after this many unanswered rounds in a row
+
 if len(STAGES) != len(STAGE_POINTS):
     raise RuntimeError("STAGES and STAGE_POINTS must have the same length.")

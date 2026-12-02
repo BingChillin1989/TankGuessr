@@ -3,9 +3,9 @@ import asyncio
 import discord
 
 import database
-from config import ROUND_TIMEOUT, WARNING_TIMES
-from game import Game
 from blur import make_pixelated
+from config import AUTOPLAY_DELAY, ROUND_TIMEOUT, WARNING_TIMES
+from game import Game
 from tanks import describe
 from buttons import RevealView
 
@@ -13,38 +13,50 @@ from buttons import RevealView
 class GameSession:
     """One running round in one channel: messages, timer, and ending."""
 
-    def __init__(self, game: Game, channel, registry: dict):
+    def __init__(self, game: Game, channel, bot, on_end):
         self.game = game
         self.channel = channel
-        self.registry = registry  # channel ID -> GameSession (bot.games)
-        self.view = RevealView(self)
+        self.bot = bot          # gives access to bot.games and bot.autoplay
+        self.on_end = on_end    # async callback(session, timed_out) run after a round
         self.message = None
         self.timer_task = None
         self.finished = False
+        self.view = RevealView(self)  # created last: it reads self.autoplay_on
+
+    @property
+    def autoplay_on(self) -> bool:
+        return self.channel.id in self.bot.autoplay
 
     # ----- starting and ending -----
 
-    async def start(self, interaction: discord.Interaction):
+    async def start(self, interaction: discord.Interaction | None = None):
+        """Send the first image. Uses the command's reply if there is one,
+        otherwise posts straight to the channel (autoplay)."""
         buffer = make_pixelated(self.game.image_path, self.game.blocks)
         file = discord.File(buffer, filename=f"tank_{self.game.blocks}.png")
-        self.message = await interaction.followup.send(
+        kwargs = dict(
             content="**Which tank is this?** Type your guess in chat!",
             file=file,
             view=self.view,
         )
+        if interaction is not None:
+            self.message = await interaction.followup.send(**kwargs)
+        else:
+            self.message = await self.channel.send(**kwargs)
+
         if self.finished:  # someone pressed Reveal before we got here
             return
         self.game.start()
         self.timer_task = asyncio.create_task(self._run_timer())
-        self.registry[self.channel.id] = self
+        self.bot.games[self.channel.id] = self
 
     def finish(self) -> bool:
         """End the round. Returns False if it had already ended."""
         if self.finished:
             return False
         self.finished = True
-        if self.registry.get(self.channel.id) is self:
-            del self.registry[self.channel.id]
+        if self.bot.games.get(self.channel.id) is self:
+            del self.bot.games[self.channel.id]
         self.view.stop()
         for child in self.view.children:
             child.disabled = True
@@ -107,6 +119,29 @@ class GameSession:
             self.view.clearer.disabled = True
         await self.show(interaction, self.game.blocks)
 
+    async def toggle_autoplay(self, interaction: discord.Interaction):
+        """'Autoplay' / 'Stop Autoplay' button."""
+        if self.finished:
+            await interaction.response.defer()
+            return
+
+        if self.autoplay_on:
+            del self.bot.autoplay[self.channel.id]
+            text = (f"Autoplay stopped by {interaction.user.mention}. "
+                    "No new round will start after this one.")
+            color = discord.Color.red()
+        else:
+            self.bot.autoplay[self.channel.id] = 0
+            text = (f"Autoplay started by {interaction.user.mention}. "
+                    f"A new tank appears {AUTOPLAY_DELAY} seconds after each round.")
+            color = discord.Color.blurple()
+
+        self.view.update_autoplay_button(self.autoplay_on)
+        await interaction.response.edit_message(view=self.view)
+        await interaction.followup.send(
+            embed=discord.Embed(description=text, color=color)
+        )
+
     async def reveal(self, interaction: discord.Interaction):
         """'Reveal' button: ends the round with no points."""
         if not self.finish():
@@ -120,6 +155,7 @@ class GameSession:
             ),
             color=discord.Color.orange(),
         ))
+        await self.on_end(self, False)
 
     async def time_up(self):
         if not self.finish():
@@ -129,6 +165,7 @@ class GameSession:
             description=f"Time's up! The answer was {describe(self.game.tank)}.",
             color=discord.Color.red(),
         ))
+        await self.on_end(self, True)
 
     async def win(self, message: discord.Message):
         """Someone typed the right answer."""
@@ -163,3 +200,4 @@ class GameSession:
 
         await self.show_full_image()
         await message.reply(embed=embed)
+        await self.on_end(self, False)

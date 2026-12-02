@@ -16,6 +16,14 @@
     "era": "WW2"
   },
   {
+    "name": "KV-2",
+    "images": ["kv-2.jpg", "kv-2_1.jpg", "kv-2_2.jpg"],
+    "aliases": ["Kliment Voroshilov-2"],
+    "nation": "USSR",
+    "type": "Heavy Tank",
+    "era": "WW2"
+  },
+  {
     "name": "T-34-85",
     "images": ["t-34-85.jpg"],
     "aliases": ["T-34/85", "T34/85"],
@@ -76,6 +84,78 @@
     "images": ["panzer4j.jpg"],
     "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J"],
     "nation": "Germany",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-34/76 (1941)",
+    "images": ["t-341941.webp", "t-341941_1.jpg"],
+    "aliases": ["T-34", "T-34/76", "T-34 (1941)"],
+    "nation": "USSR",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-50",
+    "images": ["t-50.jpg", "t-50_1.jpg"],
+    "aliases": [],
+    "nation": "USSR",
+    "type": "Light Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-70",
+    "images": ["t-70.webp", "t-70_1.jpg"],
+    "aliases": [],
+    "nation": "USSR",
+    "type": "Light Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-80",
+    "images": ["t-80.png", "t-80_1.jpg"],
+    "aliases": [],
+    "nation": "USSR",
+    "type": "Light Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-34/100",
+    "images": ["t-34100.jpg"],
+    "aliases": ["T-100"],
+    "nation": "Egypt",
+    "type": "SPG",
+    "era": "Cold War"
+  },
+  {
+    "name": "T-34/122",
+    "images": ["t-34122.jpg"],
+    "aliases": ["T-34 D-30"],
+    "nation": "Egypt",
+    "type": "SPG",
+    "era": "Cold War"
+  },
+  {
+    "name": "T-43",
+    "images": ["t-43.jpg"],
+    "aliases": ["Chubby T-34"],
+    "nation": "USSR",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-44",
+    "images": ["t-44.png", "t-44_1.jpg", "t-44_1.jpg"],
+    "aliases": [],
+    "nation": "USSR",
+    "type": "Medium Tank",
+    "era": "WW2"
+  },
+  {
+    "name": "T-44-122",
+    "images": ["t-44-122.webp"],
+    "aliases": [],
+    "nation": "USSR",
     "type": "Medium Tank",
     "era": "WW2"
   }

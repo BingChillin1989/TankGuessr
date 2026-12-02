@@ -19,7 +19,8 @@ class TankBot(commands.Bot):
             intents=intents,
             help_command=None,
         )
-        self.games = {}  # channel ID -> active GameSession
+        self.games = {}     # channel ID -> active GameSession
+        self.autoplay = {}  # channel ID -> unanswered rounds in a row
 
     async def setup_hook(self):
         database.init_db()
