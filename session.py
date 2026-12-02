@@ -177,7 +177,7 @@ class GameSession:
         earned = base + bonus
         guild_id, user_id = message.guild.id, message.author.id
 
-        database.add_win(guild_id, user_id, earned, elapsed)
+        database.add_win(guild_id, user_id, earned, elapsed, self.game.tank["name"])
         points, rank, gap = database.get_standing(guild_id, user_id)
 
         if gap is None:

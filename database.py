@@ -17,32 +17,105 @@ def connect():
 
 
 def init_db():
-    """Create the scores table if it doesn't exist yet."""
+    """Create the tables, and add any columns that older databases lack."""
     with connect() as conn:
         conn.execute("""
             CREATE TABLE IF NOT EXISTS scores (
-                guild_id  INTEGER NOT NULL,
-                user_id   INTEGER NOT NULL,
-                points    INTEGER NOT NULL DEFAULT 0,
-                wins      INTEGER NOT NULL DEFAULT 0,
-                best_time REAL,
+                guild_id   INTEGER NOT NULL,
+                user_id    INTEGER NOT NULL,
+                points     INTEGER NOT NULL DEFAULT 0,
+                wins       INTEGER NOT NULL DEFAULT 0,
+                best_time  REAL,
+                total_time REAL    NOT NULL DEFAULT 0,
+                timed_wins INTEGER NOT NULL DEFAULT 0,
                 PRIMARY KEY (guild_id, user_id)
             )
         """)
 
+        # Which tanks each player has guessed (one row per player per tank)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS guessed_tanks (
+                guild_id  INTEGER NOT NULL,
+                user_id   INTEGER NOT NULL,
+                tank_name TEXT    NOT NULL,
+                PRIMARY KEY (guild_id, user_id, tank_name)
+            )
+        """)
 
-def add_win(guild_id: int, user_id: int, points: int, seconds: float):
-    """Add points and a win for a player, creating their row if needed."""
+        # Migration: add columns that an older scores table doesn't have yet
+        existing = {row[1] for row in conn.execute("PRAGMA table_info(scores)")}
+        new_columns = {
+            "total_time": "REAL NOT NULL DEFAULT 0",
+            "timed_wins": "INTEGER NOT NULL DEFAULT 0",
+        }
+        for name, definition in new_columns.items():
+            if name not in existing:
+                conn.execute(f"ALTER TABLE scores ADD COLUMN {name} {definition}")
+
+
+def add_win(guild_id: int, user_id: int, points: int, seconds: float, tank_name: str):
+    """Record a win: points, time, and which tank was guessed."""
     with connect() as conn:
         conn.execute("""
-            INSERT INTO scores (guild_id, user_id, points, wins, best_time)
-            VALUES (?, ?, ?, 1, ?)
+            INSERT INTO scores (guild_id, user_id, points, wins, best_time,
+                                total_time, timed_wins)
+            VALUES (?, ?, ?, 1, ?, ?, 1)
             ON CONFLICT(guild_id, user_id) DO UPDATE SET
-                points    = points + excluded.points,
-                wins      = wins + 1,
-                best_time = MIN(COALESCE(best_time, excluded.best_time),
-                                excluded.best_time)
-        """, (guild_id, user_id, points, seconds))
+                points     = points + excluded.points,
+                wins       = wins + 1,
+                best_time  = MIN(COALESCE(best_time, excluded.best_time),
+                                 excluded.best_time),
+                total_time = total_time + excluded.total_time,
+                timed_wins = timed_wins + 1
+        """, (guild_id, user_id, points, seconds, seconds))
+
+        # OR IGNORE: guessing the same tank again doesn't add a second row
+        conn.execute(
+            "INSERT OR IGNORE INTO guessed_tanks (guild_id, user_id, tank_name) "
+            "VALUES (?, ?, ?)",
+            (guild_id, user_id, tank_name),
+        )
+
+
+def get_profile(guild_id: int, user_id: int):
+    """Return a dict of a player's stats, or None if they've never won."""
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT points, wins, best_time, total_time, timed_wins "
+            "FROM scores WHERE guild_id = ? AND user_id = ?",
+            (guild_id, user_id),
+        ).fetchone()
+        if row is None:
+            return None
+        points, wins, best_time, total_time, timed_wins = row
+
+        rank = conn.execute(
+            "SELECT COUNT(*) + 1 FROM scores WHERE guild_id = ? AND points > ?",
+            (guild_id, points),
+        ).fetchone()[0]
+
+        total_players = conn.execute(
+            "SELECT COUNT(*) FROM scores WHERE guild_id = ?",
+            (guild_id,),
+        ).fetchone()[0]
+
+        guessed = {
+            r[0] for r in conn.execute(
+                "SELECT tank_name FROM guessed_tanks "
+                "WHERE guild_id = ? AND user_id = ?",
+                (guild_id, user_id),
+            )
+        }
+
+    return {
+        "points": points,
+        "wins": wins,
+        "rank": rank,
+        "total_players": total_players,
+        "best_time": best_time,
+        "avg_time": total_time / timed_wins if timed_wins else None,
+        "guessed_tanks": guessed,
+    }
 
 
 def get_standing(guild_id: int, user_id: int):
