@@ -3,264 +3,384 @@
     "name": "IS-7",
     "images": ["is-7.jpg"],
     "aliases": ["Object 260"],
-    "nation": "USSR",
-    "type": "Heavy Tank",
-    "era": "ColdWar"
+    "nation": ["USSR"],
+    "type": ["Heavy Tank"],
+    "era": "Cold War"
   },
   {
     "name": "KV-1",
     "images": ["kv-1.jpg"],
     "aliases": ["Kliment Voroshilov-1"],
-    "nation": "USSR",
-    "type": "Heavy Tank",
+    "nation": ["USSR"],
+    "type": ["Heavy Tank"],
     "era": "WW2"
   },
   {
     "name": "KV-2",
     "images": ["kv-2.jpg", "kv-2_1.jpg", "kv-2_2.jpg"],
     "aliases": ["Kliment Voroshilov-2"],
-    "nation": "USSR",
-    "type": "Heavy Tank",
+    "nation": ["USSR"],
+    "type": ["Heavy Tank"],
     "era": "WW2"
   },
   {
     "name": "T-34-85",
     "images": ["t-34-85.jpg"],
     "aliases": ["T-34/85", "T34/85"],
-    "nation": "USSR",
-    "type": "Medium Tank",
+    "nation": ["USSR"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "Sd.Kfz.234/4",
     "images": ["pakwagen.JPG"],
-    "aliases": ["pakwagen", "pakwagen puma", "SCHWERER PANZERSPÄHWAGEN 7,5 CENTIMETER SONDERKRAFTFAHRZEUG 234/4 PANZERABWEHRKANONEN WAGEN"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "aliases": ["pakwagen", "pakpuma", "pakwagen puma", "SCHWERER PANZERSPÄHWAGEN 7,5 CENTIMETER SONDERKRAFTFAHRZEUG 234/4 PANZERABWEHRKANONEN WAGEN"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer", "Armored Car"],
     "era": "WW2"
   },
   {
     "name": "Sd.Kfz.234/2",
     "images": ["puma.jpg", "pumadrift.jpg"],
     "aliases": ["puma"],
-    "nation": "Germany",
-    "type": "Light Tank",
+    "nation": ["Germany"],
+    "type": ["Armored Car", "Light Tank"],
     "era": "WW2"
   },
   {
     "name": "Panther D",
     "images": ["pantherd.jpg"],
     "aliases": ["Panzerkampfwagen V Ausf.D", "Panzerkampfwagen 5 Ausf.D", "Pz.Kpfw.5 D", "Pz.Kpfw.V D"],
-    "nation": "Germany",
-    "type": "Medium Tank",
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "Panther G",
     "images": ["pantherg.jpg", "pantherg_1.jpg"],
-    "aliases": ["Panzerkampfwagen V Ausf.G", "Panzerkampfwagen 5 Ausf.G", "Pz.Kpfw.5 D", "Pz.Kpfw.V D"],
-    "nation": "Germany",
-    "type": "Medium Tank",
+    "aliases": ["Panzerkampfwagen V Ausf.G", "Panzerkampfwagen 5 Ausf.G", "Pz.Kpfw.5 G", "Pz.Kpfw.V G"],
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "Jagdpanther",
     "images": ["jagdpanther.jpg", "jagdpanther_1.jpg", "jagdpanther_2.png", "jagdpanther_3.jpeg"],
-    "aliases": ["Panzerkampfwagen V D", "Panzerkampfwagen 5 D"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "aliases": [],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "Tiger I",
     "images": ["tiger1.jpg", "tiger1_1.jpeg", "tiger1_2.png", "tiger1_3.jpg", "tiger1_4.jpg"],
     "aliases": ["Tiger 1", "Tiger E", "Pz.Kpfw.6", "Pz.Kpfw.VI", "Panzerkampfwagen VI", "Panzerkampfwagen 6"],
-    "nation": "Germany",
-    "type": "Heavy Tank",
+    "nation": ["Germany"],
+    "type": ["Heavy Tank"],
     "era": "WW2"
   },
   {
     "name": "Tiger II",
     "images": ["tiger2.jpg", "tiger2_1.jpg", "tiger2_2.png", "tiger2_3.jpg"],
-    "aliases": ["Tiger 2", "tiger B", "Königstiger", "Konigstiger", "king tiger", "Pz.Kpfw.6 Ausf.B", "Pz.Kpfw.VI Ausf.B", "Panzerkampfwagen VI Ausf.B", "Panzerkampfwagen 6 Ausf.B"],
-    "nation": "Germany",
-    "type": "Heavy Tank",
+    "aliases": ["tiger 2", "tiger B", "Konigstiger", "king tiger", "Pz.Kpfw.6 Ausf.B", "Pz.Kpfw.VI Ausf.B", "Panzerkampfwagen VI Ausf.B", "Panzerkampfwagen 6 Ausf.B"],
+    "nation": ["Germany"],
+    "type": ["Heavy Tank"],
     "era": "WW2"
   },
   {
     "name": "Jagdtiger",
     "images": ["jagdtiger.jpg", "jagdtiger_1.jpg", "jagdtiger_2.jpg"],
-    "aliases": ["panzerjäger tiger ausf.B", "panzerjager tiger ausf.B"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "aliases": ["panzerjäger tiger ausf.B"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "T-60",
     "images": ["t-60.jpg"],
     "aliases": [],
-    "nation": "USSR",
-    "type": "Light Tank",
+    "nation": ["USSR"],
+    "type": ["Light Tank"],
     "era": "WW2"
   },
   {
     "name": "TACAM T-60",
     "images": ["tacamt-60.jpg", "tacamt-60_1.jpg"],
     "aliases": [],
-    "nation": "Romania",
-    "type": "Tank Destroyer",
+    "nation": ["Romania"],
+    "type": ["Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "StuG III F",
     "images": ["stug3f.jpg", "stug3f_1.png"],
-    "aliases": ["stug 3 F", "sturmgeschütz 3 F", "sturmgeschütz III F", "sturmgeschutz 3 F", "sturmgeschutz III F"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "aliases": ["stug 3 F", "sturmgeschütz 3 F", "sturmgeschütz III F"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "StuG III G",
     "images": ["stug3g.jpg"],
-    "aliases": ["stug 3 G", "sturmgeschütz 3 G", "sturmgeschütz III G", "sturmgeschutz 3 G", "sturmgeschutz III G"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "aliases": ["stug 3 G", "sturmgeschütz 3 G", "sturmgeschütz III G"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "StuG IV",
     "images": ["stug4.jpg"],
-    "aliases": ["stug 4", "sturmgeschütz 4", "sturmgeschütz IV", "sturmgeschutz 4", "sturmgeschutz IV"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "aliases": ["stug 4", "sturmgeschütz 4", "sturmgeschütz IV"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "Panzer IV D",
     "images": ["panzer4d.jpg"],
     "aliases": ["panzerkampfwagen IV D", "panzerkampfwagen 4 D", "pz IV D", "pz 4 D", "panzer 4 D"],
-    "nation": "Germany",
-    "type": "Medium Tank",
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "Panzer IV G",
     "images": ["panzer4g.jpg"],
     "aliases": ["panzerkampfwagen IV G", "panzerkampfwagen 4 G", "pz IV G", "pz 4 G", "panzer 4 G"],
-    "nation": "Germany",
-    "type": "Medium Tank",
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "Panzer IV H",
     "images": ["panzer4h.jpg", "panzer4h_2.jpg"],
     "aliases": ["panzerkampfwagen IV H", "panzerkampfwagen 4 H", "pz IV H", "pz 4 H", "panzer 4 H"],
-    "nation": "Germany",
-    "type": "Medium Tank",
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "Panzer IV J",
     "images": ["panzer4j.jpg"],
     "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J", "panzer 4 J"],
-    "nation": "Germany",
-    "type": "Medium Tank",
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "Jagdpanzer IV",
     "images": ["jgpz4.jpg", "jgpz4_1.png"],
     "aliases": ["jgpz IV", "jgpz 4", "jagdpanzer 4"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "Jagdpanzer 38(t)",
     "images": ["hetzer.jpg", "hetzer_1.jpg", "hetzer_2.jpg"],
     "aliases": ["hetzer", "tutel", "jgpz 38(t)"],
-    "nation": "Germany",
-    "type": "Tank Destroyer",
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "T-34/76 (1941)",
     "images": ["t-341941.webp", "t-341941_1.jpg"],
     "aliases": ["T-34", "T-34/76", "T-34 (1941)"],
-    "nation": "USSR",
-    "type": "Medium Tank",
+    "nation": ["USSR"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "T-50",
     "images": ["t-50.jpg", "t-50_1.jpg"],
     "aliases": [],
-    "nation": "USSR",
-    "type": "Light Tank",
+    "nation": ["USSR"],
+    "type": ["Light Tank"],
     "era": "WW2"
   },
   {
     "name": "T-70",
     "images": ["t-70.webp", "t-70_1.jpg"],
     "aliases": [],
-    "nation": "USSR",
-    "type": "Light Tank",
+    "nation": ["USSR"],
+    "type": ["Light Tank"],
     "era": "WW2"
   },
   {
     "name": "T-80",
     "images": ["t-80.png", "t-80_1.jpg"],
     "aliases": [],
-    "nation": "USSR",
-    "type": "Light Tank",
+    "nation": ["USSR"],
+    "type": ["Light Tank"],
     "era": "WW2"
   },
   {
     "name": "T-34/100",
     "images": ["t-34100.jpg"],
     "aliases": ["T-100"],
-    "nation": "Egypt",
-    "type": "SPG",
+    "nation": ["Egypt"],
+    "type": ["SPG"],
     "era": "Cold War"
   },
   {
     "name": "T-34/122",
     "images": ["t-34122.jpg"],
     "aliases": ["T-34 D-30"],
-    "nation": "Egypt",
-    "type": "SPG",
+    "nation": ["Egypt"],
+    "type": ["SPG"],
     "era": "Cold War"
   },
   {
     "name": "SU-76I",
     "images": ["su-76i.jpeg", "su-76i_1.jpg"],
     "aliases": [],
-    "nation": "USSR",
-    "type": "Tank Destroyer",
+    "nation": ["USSR"],
+    "type": ["Assault Gun", "Tank Destroyer"],
     "era": "WW2"
   },
   {
     "name": "T-43",
     "images": ["t-43.jpg"],
     "aliases": ["Chubby T-34"],
-    "nation": "USSR",
-    "type": "Medium Tank",
+    "nation": ["USSR"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "T-44",
-    "images": ["t-44.jpg", "t-44_1.jpg", "t-44_1.jpg"],
+    "images": ["t-44.jpg", "t-44_1.jpg", "t-44_2.jpg"],
     "aliases": [],
-    "nation": "USSR",
-    "type": "Medium Tank",
+    "nation": ["USSR"],
+    "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
     "name": "T-44-122",
     "images": ["t-44-122.webp"],
     "aliases": [],
-    "nation": "USSR",
-    "type": "Medium Tank",
+    "nation": ["USSR"],
+    "type": ["Medium Tank"],
     "era": "WW2"
+  },
+  {
+    "name": "TOG II",
+    "images": ["tog2.jpg"],
+    "aliases": ["toggers", "tog 2"],
+    "nation": ["United Kingdom"],
+    "type": ["Heavy Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "LK I",
+    "images": ["lk1.jpg"],
+    "aliases": ["leichter kampfwagen I", "leichter kampfwagen 1"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Goliath Tracked Mine",
+    "images": ["goliath.jpg", "goliath_1.jpg", "goliath_2.jpg"],
+    "aliases": ["goliath", "leichter ladungsträger goliath"],
+    "nation": ["Germany"],
+    "type": ["Demolition Vehicle"],
+    "era": "WW2"
+  },
+  {
+    "name": "Little Willie",
+    "images": ["littlewillie.jpg", "littlewillie_1.jpg"],
+    "aliases": [],
+    "nation": ["United Kingdom"],
+    "type": ["Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "43M Turán III",
+    "images": ["turan3.jpg", "turan3_1.png"],
+    "aliases": ["43m", "turan III", "turan 3"],
+    "nation": ["Hungary"],
+    "type": ["Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "40M Turán I",
+    "images": ["turan1.jpg"],
+    "aliases": ["40m", "turan I", "turan 1"],
+    "nation": ["Hungary"],
+    "type": ["Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "41M Turán II",
+    "images": ["turan2.jpg"],
+    "aliases": ["41m", "turan II", "turan 2"],
+    "nation": ["Hungary"],
+    "type": ["Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Sturmtiger",
+    "images": ["sturmtiger.jpg", "sturmtiger_1.jpg", "sturmtiger_2.jpg", "sturmtiger_3.jpg"],
+    "aliases": ["Sturmmörserwagen 606/4 mit 38 cm RW 61", "destroyer of worlds"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Mark I Prototype (Mother)",
+    "images": ["mark1.jpg"],
+    "aliases": ["mark 1", "mother", "mark 1 prototype", "big wille", "His Majesty's Land Ship Centipede", "H.M.L.S. centipede"],
+    "nation": ["United Kingdom"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Mark IV",
+    "images": ["mark4.jpg"],
+    "aliases": ["mark 4"],
+    "nation": ["United Kingdom"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Mark V**",
+    "images": ["mark5dstar.jpg"],
+    "aliases": ["mark 5**", "mark V starstar", "mark 5 starstar", "mark V double star", "mark 5 double star"],
+    "nation": ["United Kingdom"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Mark VII",
+    "images": ["mark7.jpg"],
+    "aliases": ["mark 7"],
+    "nation": ["United Kingdom"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Mark VIII",
+    "images": ["mark8.jpg", "mark8_1.jpg", "mark8_2.jpg", "mark8_3.jpg"],
+    "aliases": ["mark 8", "liberty", "liberty tank", "mark 8 liberty", "mark VIII liberty", "the international"],
+    "nation": ["United Kingdom" ,"United States"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Mark IX",
+    "images": ["mark9.jpg", "mark9_1.jpg"],
+    "aliases": ["mark 9"],
+    "nation": ["United Kingdom"],
+    "type": ["APC"],
+    "era": "WW1"
+  },
+  {
+    "name": "Gun Carrier Mark I",
+    "images": ["gcmark1.jpg", "gcmark1_1.jpg"],
+    "aliases": ["gcmark 1", "gcmark I", "gun carrier mk 1", "gun carrier mk I"],
+    "nation": ["United Kingdom"],
+    "type": ["SPG"],
+    "era": "WW1"
   }
 ]
