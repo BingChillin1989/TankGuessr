@@ -1,8 +1,25 @@
 import json
 import re
 import unicodedata
+import discord
 
 from config import IMAGE_DIR, TANKS_FILE
+
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+
+def find_images(prefix: str) -> list[str]:
+    """All files named <prefix>.ext, <prefix>_1.ext, <prefix>_2.ext ... in IMAGE_DIR."""
+    wanted = normalize(prefix)
+    found = []
+    for f in IMAGE_DIR.iterdir():
+        if not f.is_file() or f.suffix.lower() not in IMAGE_EXTENSIONS:
+            continue
+        # split "tiger1_2" into base "tiger1" and number 2
+        m = re.fullmatch(r"(.*?)(?:_(\d+))?", f.stem)
+        if normalize(m.group(1)) == wanted:
+            found.append((int(m.group(2) or 0), f.name))
+    return [name for _, name in sorted(found)]
 
 
 def load_tanks() -> list[dict]:
@@ -15,6 +32,12 @@ def load_tanks() -> list[dict]:
         names = tank.get("images") or tank.get("image") or []
         if isinstance(names, str):
             names = [names]  # a single filename becomes a one-item list
+
+        # NEW: find images by prefix (or by the tank's name if nothing is listed)
+        if tank.get("prefix") or not names:
+            prefix = tank.get("prefix") or tank["name"]
+            names = names + [n for n in find_images(prefix) if n not in names]
+
         existing = [n for n in names if (IMAGE_DIR / n).is_file()]
 
         for n in names:
@@ -65,7 +88,8 @@ def primary_type(tank: dict) -> str | None:
 def describe(tank: dict) -> str:
     """Text like: **StuG III** (Germany), Assault Gun"""
     nation = " / ".join(as_list(tank.get("nation"))) or "Unknown"
-    text = f"**{tank['name']}** ({nation})"
+    name = discord.utils.escape_markdown(tank["name"])
+    text = f"**{name}** ({nation})"
     tank_type = primary_type(tank)
     if tank_type:
         text += f", {tank_type}"

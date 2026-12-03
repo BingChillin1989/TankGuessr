@@ -42,6 +42,17 @@ def init_db():
             )
         """)
 
+        # How often each tank appeared and was guessed (per server)
+        conn.execute("""
+            CREATE TABLE IF NOT EXISTS tank_stats (
+                guild_id    INTEGER NOT NULL,
+                tank_name   TEXT    NOT NULL,
+                appearances INTEGER NOT NULL DEFAULT 0,
+                correct     INTEGER NOT NULL DEFAULT 0,
+                PRIMARY KEY (guild_id, tank_name)
+            )
+        """)
+
         # Migration: add columns that an older scores table doesn't have yet
         existing = {row[1] for row in conn.execute("PRAGMA table_info(scores)")}
         new_columns = {
@@ -70,10 +81,18 @@ def add_win(guild_id: int, user_id: int, points: int, seconds: float, tank_name:
         """, (guild_id, user_id, points, seconds, seconds))
 
         # OR IGNORE: guessing the same tank again doesn't add a second row
-        conn.execute(
-            "INSERT OR IGNORE INTO guessed_tanks (guild_id, user_id, tank_name) "
-            "VALUES (?, ?, ?)",
+        conn.execute("""
+            INSERT OR IGNORE INTO guessed_tanks (guild_id, user_id, tank_name)
+            VALUES (?, ?, ?)
+            """,
             (guild_id, user_id, tank_name),
+        )
+        conn.execute("""
+            INSERT INTO tank_stats (guild_id, tank_name, correct)
+            VALUES (?, ?, 1)
+            ON CONFLICT(guild_id, tank_name) DO UPDATE SET correct = correct + 1
+            """, 
+            (guild_id, tank_name),
         )
 
 
@@ -152,3 +171,34 @@ def get_leaderboard(guild_id: int, limit: int = 10):
             "WHERE guild_id = ? ORDER BY points DESC LIMIT ?",
             (guild_id, limit),
         ).fetchall()
+
+
+def add_appearance(guild_id: int, tank_name: str):
+    """Count one round in which this tank was shown."""
+    with connect() as conn:
+        conn.execute("""
+            INSERT INTO tank_stats (guild_id, tank_name, appearances)
+            VALUES (?, ?, 1)
+            ON CONFLICT(guild_id, tank_name) DO UPDATE SET appearances = appearances + 1
+        """, (guild_id, tank_name))
+
+
+def get_tank_stats(guild_id: int, tank_name: str) -> tuple[int, int]:
+    """Return (appearances, correct) for a tank, (0, 0) if never shown."""
+    with connect() as conn:
+        row = conn.execute(
+            "SELECT appearances, correct FROM tank_stats "
+            "WHERE guild_id = ? AND tank_name = ?",
+            (guild_id, tank_name),
+        ).fetchone()
+    return row if row else (0, 0)
+
+
+def get_all_tank_stats(guild_id: int) -> dict[str, tuple[int, int]]:
+    """Return {tank_name: (appearances, correct)} for every tank shown in a server."""
+    with connect() as conn:
+        rows = conn.execute(
+            "SELECT tank_name, appearances, correct FROM tank_stats WHERE guild_id = ?",
+            (guild_id,),
+        ).fetchall()
+    return {name: (appearances, correct) for name, appearances, correct in rows}

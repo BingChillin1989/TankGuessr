@@ -49,6 +49,7 @@ class GameSession:
         self.game.start()
         self.timer_task = asyncio.create_task(self._run_timer())
         self.bot.games[self.channel.id] = self
+        database.add_appearance(self.channel.guild.id, self.game.tank["name"])
 
     def finish(self) -> bool:
         """End the round. Returns False if it had already ended."""
