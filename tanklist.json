@@ -1,7 +1,7 @@
 [
   {
     "name": "IS-7",
-    "images": ["is-7.jpg"],
+    "prefix": "is-7",
     "aliases": ["Object 260"],
     "nation": ["USSR"],
     "type": ["Heavy Tank"],
@@ -9,7 +9,7 @@
   },
   {
     "name": "KV-1",
-    "images": ["kv-1.jpg"],
+    "prefix": "kv-1",
     "aliases": ["Kliment Voroshilov-1"],
     "nation": ["USSR"],
     "type": ["Heavy Tank"],
@@ -17,7 +17,7 @@
   },
   {
     "name": "KV-2",
-    "images": ["kv-2.jpg", "kv-2_1.jpg", "kv-2_2.jpg"],
+    "prefix": "kv-2",
     "aliases": ["Kliment Voroshilov-2"],
     "nation": ["USSR"],
     "type": ["Heavy Tank"],
@@ -25,7 +25,7 @@
   },
   {
     "name": "T-34-85",
-    "images": ["t-34-85.jpg"],
+    "prefix": "t-34-85",
     "aliases": ["T-34/85", "T34/85"],
     "nation": ["USSR"],
     "type": ["Medium Tank"],
@@ -33,7 +33,7 @@
   },
   {
     "name": "Sd.Kfz.234/4",
-    "images": ["pakwagen.JPG"],
+    "prefix": "pakwagen",
     "aliases": ["pakwagen", "pakpuma", "pakwagen puma", "SCHWERER PANZERSPÄHWAGEN 7,5 CENTIMETER SONDERKRAFTFAHRZEUG 234/4 PANZERABWEHRKANONEN WAGEN"],
     "nation": ["Germany"],
     "type": ["Tank Destroyer", "Armored Car"],
@@ -41,7 +41,7 @@
   },
   {
     "name": "Sd.Kfz.234/2",
-    "images": ["puma.jpg", "pumadrift.jpg"],
+    "prefix": "puma",
     "aliases": ["puma"],
     "nation": ["Germany"],
     "type": ["Armored Car", "Light Tank"],
@@ -49,7 +49,7 @@
   },
   {
     "name": "Panther D",
-    "images": ["pantherd.jpg"],
+    "prefix": "pantherd",
     "aliases": ["Panzerkampfwagen V Ausf.D", "Panzerkampfwagen 5 Ausf.D", "Pz.Kpfw.5 D", "Pz.Kpfw.V D"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
@@ -57,7 +57,7 @@
   },
   {
     "name": "Panther G",
-    "images": ["pantherg.jpg", "pantherg_1.jpg"],
+    "prefix": "pantherg",
     "aliases": ["Panzerkampfwagen V Ausf.G", "Panzerkampfwagen 5 Ausf.G", "Pz.Kpfw.5 G", "Pz.Kpfw.V G"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
@@ -65,7 +65,7 @@
   },
   {
     "name": "Jagdpanther",
-    "images": ["jagdpanther.jpg", "jagdpanther_1.jpg", "jagdpanther_2.png", "jagdpanther_3.jpeg"],
+    "prefix": "jagdpanther",
     "aliases": [],
     "nation": ["Germany"],
     "type": ["Tank Destroyer"],
@@ -73,7 +73,7 @@
   },
   {
     "name": "Tiger I",
-    "images": ["tiger1.jpg", "tiger1_1.jpeg", "tiger1_2.png", "tiger1_3.jpg", "tiger1_4.jpg"],
+    "prefix": "tiger1",
     "aliases": ["Tiger 1", "Tiger E", "Pz.Kpfw.6", "Pz.Kpfw.VI", "Panzerkampfwagen VI", "Panzerkampfwagen 6"],
     "nation": ["Germany"],
     "type": ["Heavy Tank"],
@@ -81,7 +81,7 @@
   },
   {
     "name": "Tiger II",
-    "images": ["tiger2.jpg", "tiger2_1.jpg", "tiger2_2.png", "tiger2_3.jpg"],
+    "prefix": "tiger2",
     "aliases": ["tiger 2", "tiger B", "Konigstiger", "king tiger", "Pz.Kpfw.6 Ausf.B", "Pz.Kpfw.VI Ausf.B", "Panzerkampfwagen VI Ausf.B", "Panzerkampfwagen 6 Ausf.B"],
     "nation": ["Germany"],
     "type": ["Heavy Tank"],
@@ -89,7 +89,7 @@
   },
   {
     "name": "Jagdtiger",
-    "images": ["jagdtiger.jpg", "jagdtiger_1.jpg", "jagdtiger_2.jpg"],
+    "prefix": "jagdtiger",
     "aliases": ["panzerjäger tiger ausf.B"],
     "nation": ["Germany"],
     "type": ["Tank Destroyer"],
@@ -97,7 +97,7 @@
   },
   {
     "name": "T-60",
-    "images": ["t-60.jpg"],
+    "prefix": "t-60",
     "aliases": [],
     "nation": ["USSR"],
     "type": ["Light Tank"],
@@ -105,7 +105,7 @@
   },
   {
     "name": "TACAM T-60",
-    "images": ["tacamt-60.jpg", "tacamt-60_1.jpg"],
+    "prefix": "tacamt-60",
     "aliases": [],
     "nation": ["Romania"],
     "type": ["Tank Destroyer"],
@@ -113,7 +113,7 @@
   },
   {
     "name": "StuG III F",
-    "images": ["stug3f.jpg", "stug3f_1.png"],
+    "prefix": "stug3f",
     "aliases": ["stug 3 F", "sturmgeschütz 3 F", "sturmgeschütz III F"],
     "nation": ["Germany"],
     "type": ["Assault Gun", "Tank Destroyer"],
@@ -121,7 +121,7 @@
   },
   {
     "name": "StuG III G",
-    "images": ["stug3g.jpg"],
+    "prefix": "stug3g",
     "aliases": ["stug 3 G", "sturmgeschütz 3 G", "sturmgeschütz III G"],
     "nation": ["Germany"],
     "type": ["Assault Gun", "Tank Destroyer"],
@@ -129,7 +129,7 @@
   },
   {
     "name": "StuG IV",
-    "images": ["stug4.jpg"],
+    "prefix": "stug4",
     "aliases": ["stug 4", "sturmgeschütz 4", "sturmgeschütz IV"],
     "nation": ["Germany"],
     "type": ["Assault Gun", "Tank Destroyer"],
@@ -137,7 +137,7 @@
   },
   {
     "name": "Panzer IV D",
-    "images": ["panzer4d.jpg"],
+    "prefix": "panzer4d",
     "aliases": ["panzerkampfwagen IV D", "panzerkampfwagen 4 D", "pz IV D", "pz 4 D", "panzer 4 D"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
@@ -145,7 +145,7 @@
   },
   {
     "name": "Panzer IV G",
-    "images": ["panzer4g.jpg"],
+    "prefix": "panzer4g",
     "aliases": ["panzerkampfwagen IV G", "panzerkampfwagen 4 G", "pz IV G", "pz 4 G", "panzer 4 G"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
@@ -153,7 +153,7 @@
   },
   {
     "name": "Panzer IV H",
-    "images": ["panzer4h.jpg", "panzer4h_2.jpg"],
+    "prefix": "panzer4h",
     "aliases": ["panzerkampfwagen IV H", "panzerkampfwagen 4 H", "pz IV H", "pz 4 H", "panzer 4 H"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
@@ -161,7 +161,7 @@
   },
   {
     "name": "Panzer IV J",
-    "images": ["panzer4j.jpg"],
+    "prefix": "panzer4j",
     "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J", "panzer 4 J"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
@@ -169,7 +169,7 @@
   },
   {
     "name": "Jagdpanzer IV",
-    "images": ["jgpz4.jpg", "jgpz4_1.png"],
+    "prefix": "jgpz4",
     "aliases": ["jgpz IV", "jgpz 4", "jagdpanzer 4"],
     "nation": ["Germany"],
     "type": ["Tank Destroyer"],
@@ -177,7 +177,7 @@
   },
   {
     "name": "Jagdpanzer 38(t)",
-    "images": ["hetzer.jpg", "hetzer_1.jpg", "hetzer_2.jpg"],
+    "prefix": "hetzer",
     "aliases": ["hetzer", "tutel", "jgpz 38(t)"],
     "nation": ["Germany"],
     "type": ["Tank Destroyer"],
@@ -185,7 +185,7 @@
   },
   {
     "name": "T-34/76 (1941)",
-    "images": ["t-341941.webp", "t-341941_1.jpg"],
+    "prefix": "t-341941",
     "aliases": ["T-34", "T-34/76", "T-34 (1941)"],
     "nation": ["USSR"],
     "type": ["Medium Tank"],
@@ -193,7 +193,7 @@
   },
   {
     "name": "T-50",
-    "images": ["t-50.jpg", "t-50_1.jpg"],
+    "prefix": "t-50",
     "aliases": [],
     "nation": ["USSR"],
     "type": ["Light Tank"],
@@ -201,7 +201,7 @@
   },
   {
     "name": "T-70",
-    "images": ["t-70.webp", "t-70_1.jpg"],
+    "prefix": "t-70",
     "aliases": [],
     "nation": ["USSR"],
     "type": ["Light Tank"],
@@ -209,7 +209,7 @@
   },
   {
     "name": "T-80",
-    "images": ["t-80.png", "t-80_1.jpg"],
+    "prefix": "t-80",
     "aliases": [],
     "nation": ["USSR"],
     "type": ["Light Tank"],
@@ -217,7 +217,7 @@
   },
   {
     "name": "T-34/100",
-    "images": ["t-34100.jpg"],
+    "prefix": "t-34100",
     "aliases": ["T-100"],
     "nation": ["Egypt"],
     "type": ["SPG"],
@@ -225,7 +225,7 @@
   },
   {
     "name": "T-34/122",
-    "images": ["t-34122.jpg"],
+    "prefix": "t-34122",
     "aliases": ["T-34 D-30"],
     "nation": ["Egypt"],
     "type": ["SPG"],
@@ -233,7 +233,7 @@
   },
   {
     "name": "SU-76I",
-    "images": ["su-76i.jpeg", "su-76i_1.jpg"],
+    "prefix": "su-76i",
     "aliases": [],
     "nation": ["USSR"],
     "type": ["Assault Gun", "Tank Destroyer"],
@@ -241,7 +241,7 @@
   },
   {
     "name": "T-43",
-    "images": ["t-43.jpg"],
+    "prefix": "t-43",
     "aliases": ["Chubby T-34"],
     "nation": ["USSR"],
     "type": ["Medium Tank"],
@@ -249,7 +249,15 @@
   },
   {
     "name": "T-44",
-    "images": ["t-44.jpg", "t-44_1.jpg", "t-44_2.jpg"],
+    "prefix": "t-44",
+    "aliases": ["T-44A"],
+    "nation": ["USSR"],
+    "type": ["Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "T-44-100",
+    "prefix": "te44100",
     "aliases": [],
     "nation": ["USSR"],
     "type": ["Medium Tank"],
@@ -257,7 +265,7 @@
   },
   {
     "name": "T-44-122",
-    "images": ["t-44-122.webp"],
+    "prefix": "t-44-122",
     "aliases": [],
     "nation": ["USSR"],
     "type": ["Medium Tank"],
@@ -265,7 +273,7 @@
   },
   {
     "name": "TOG II",
-    "images": ["tog2.jpg"],
+    "prefix": "tog2",
     "aliases": ["toggers", "tog 2"],
     "nation": ["United Kingdom"],
     "type": ["Heavy Tank"],
@@ -273,7 +281,7 @@
   },
   {
     "name": "LK I",
-    "images": ["lk1.jpg"],
+    "prefix": "lk1",
     "aliases": ["leichter kampfwagen I", "leichter kampfwagen 1"],
     "nation": ["Germany"],
     "type": ["Light Tank"],
@@ -281,7 +289,7 @@
   },
   {
     "name": "Goliath Tracked Mine",
-    "images": ["goliath.jpg", "goliath_1.jpg", "goliath_2.jpg"],
+    "prefix": "goliath",
     "aliases": ["goliath", "leichter ladungsträger goliath"],
     "nation": ["Germany"],
     "type": ["Demolition Vehicle"],
@@ -289,7 +297,7 @@
   },
   {
     "name": "Little Willie",
-    "images": ["littlewillie.jpg", "littlewillie_1.jpg"],
+    "prefix": "littlewillie",
     "aliases": [],
     "nation": ["United Kingdom"],
     "type": ["Tank"],
@@ -297,7 +305,7 @@
   },
   {
     "name": "43M Turán III",
-    "images": ["turan3.jpg", "turan3_1.png"],
+    "prefix": "turan3",
     "aliases": ["43m", "turan III", "turan 3"],
     "nation": ["Hungary"],
     "type": ["Medium Tank"],
@@ -305,7 +313,7 @@
   },
   {
     "name": "40M Turán I",
-    "images": ["turan1.jpg"],
+    "prefix": "turan1",
     "aliases": ["40m", "turan I", "turan 1"],
     "nation": ["Hungary"],
     "type": ["Medium Tank"],
@@ -313,7 +321,7 @@
   },
   {
     "name": "41M Turán II",
-    "images": ["turan2.jpg"],
+    "prefix": "turan2",
     "aliases": ["41m", "turan II", "turan 2"],
     "nation": ["Hungary"],
     "type": ["Medium Tank"],
@@ -321,7 +329,7 @@
   },
   {
     "name": "Sturmtiger",
-    "images": ["sturmtiger.jpg", "sturmtiger_1.jpg", "sturmtiger_2.jpg", "sturmtiger_3.jpg"],
+    "prefix": "sturmtiger",
     "aliases": ["Sturmmörserwagen 606/4 mit 38 cm RW 61", "destroyer of worlds"],
     "nation": ["Germany"],
     "type": ["Assault Gun", "SPG"],
@@ -329,7 +337,7 @@
   },
   {
     "name": "Mark I Prototype (Mother)",
-    "images": ["mark1.jpg"],
+    "prefix": "mark1",
     "aliases": ["mark 1", "mother", "mark 1 prototype", "big wille", "His Majesty's Land Ship Centipede", "H.M.L.S. centipede"],
     "nation": ["United Kingdom"],
     "type": ["Heavy Tank"],
@@ -337,7 +345,7 @@
   },
   {
     "name": "Mark IV",
-    "images": ["mark4.jpg"],
+    "prefix": "mark4",
     "aliases": ["mark 4"],
     "nation": ["United Kingdom"],
     "type": ["Heavy Tank"],
@@ -345,7 +353,7 @@
   },
   {
     "name": "Mark V**",
-    "images": ["mark5dstar.jpg"],
+    "prefix": "mark5dstar",
     "aliases": ["mark 5**", "mark V starstar", "mark 5 starstar", "mark V double star", "mark 5 double star"],
     "nation": ["United Kingdom"],
     "type": ["Heavy Tank"],
@@ -353,7 +361,7 @@
   },
   {
     "name": "Mark VII",
-    "images": ["mark7.jpg"],
+    "prefix": "mark7",
     "aliases": ["mark 7"],
     "nation": ["United Kingdom"],
     "type": ["Heavy Tank"],
@@ -361,7 +369,7 @@
   },
   {
     "name": "Mark VIII",
-    "images": ["mark8.jpg", "mark8_1.jpg", "mark8_2.jpg", "mark8_3.jpg"],
+    "prefix": "mark8",
     "aliases": ["mark 8", "liberty", "liberty tank", "mark 8 liberty", "mark VIII liberty", "the international"],
     "nation": ["United Kingdom" ,"United States"],
     "type": ["Heavy Tank"],
@@ -369,7 +377,7 @@
   },
   {
     "name": "Mark IX",
-    "images": ["mark9.jpg", "mark9_1.jpg"],
+    "prefix": "mark9",
     "aliases": ["mark 9"],
     "nation": ["United Kingdom"],
     "type": ["APC"],
@@ -377,10 +385,218 @@
   },
   {
     "name": "Gun Carrier Mark I",
-    "images": ["gcmark1.jpg", "gcmark1_1.jpg"],
+    "prefix": "gcmark1",
     "aliases": ["gcmark 1", "gcmark I", "gun carrier mk 1", "gun carrier mk I"],
     "nation": ["United Kingdom"],
     "type": ["SPG"],
     "era": "WW1"
+  },
+  {
+    "name": "Medium Mark A Whippet",
+    "prefix": "whippet",
+    "aliases": ["whippet", "medium A", "medium mark A"],
+    "nation": ["United Kingdom"],
+    "type": ["Medium Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Medium Mark B",
+    "prefix": "mediummarkb",
+    "aliases": ["medium B"],
+    "nation": ["United Kingdom"],
+    "type": ["Medium Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Medium Mark C Hornet",
+    "prefix": "hornet",
+    "aliases": ["hornet", "medium C", "medium mark C"],
+    "nation": ["United Kingdom"],
+    "type": ["Medium Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Medium Mark D",
+    "prefix": "mediummarkd",
+    "aliases": ["medium D"],
+    "nation": ["United Kingdom"],
+    "type": ["Medium Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "LK II",
+    "prefix": "lk2",
+    "aliases": ["lk 2", "leichter kampfwagen 2", "leichter kampfwagen II"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "LK II (57)",
+    "prefix": "lk57",
+    "aliases": ["lk II", "lk 2", "leichter kampfwagen 2", "leichter kampfwagen II"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Sturmpanzerwagen A7V",
+    "prefix": "a7v",
+    "aliases": ["a7v"],
+    "nation": ["Germany"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Sturmpanzerwagen A7V/U",
+    "prefix": "a7u",
+    "aliases": ["a7v u"],
+    "nation": ["Germany"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Großkampfwagen",
+    "prefix": "kwagen",
+    "aliases": ["k-wagen", "K panzerkampfwagen"],
+    "nation": ["Germany"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Saint Chamond",
+    "prefix": "saintchamond",
+    "aliases": ["st. chamond"],
+    "nation": ["France"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Saint Chamond M2 (120mm Long FAMH)",
+    "prefix": "stchamondm2",
+    "aliases": ["st. chamond 120", "saint chamond 120", "st. chamond 120 FAMH", "saint chamond 120 FAMH", "saint chamond m2 120", "st. chamond m2 120"],
+    "nation": ["France"],
+    "type": ["SPG"],
+    "era": "WW1"
+  },
+  {
+    "name": "M1918 Ford 3-ton",
+    "prefix": "m1918ford3ton",
+    "aliases": ["ford 3-ton", "M1918", "M1918 ford", "M1918 3-ton"],
+    "nation": ["United States"],
+    "type": ["Light Tank", "Tankette"],
+    "era": "WW1"
+  },
+  {
+    "name": "Renault FT-17",
+    "prefix": "ft17",
+    "aliases": ["renault ft", "ft-17"],
+    "nation": ["France"],
+    "type": ["Light Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Renault FT-17 Gas Tank",
+    "prefix": "ftgas",
+    "aliases": ["ft gassy", "ft-17 gassy", "ft smoke", "ft-17 smoke", "ft gas", "ft-17 gas", "renault ft gas", "renault ft-17 gas"],
+    "nation": ["Poland"],
+    "type": ["Support tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Fiat 2000",
+    "prefix": "fiat2000",
+    "aliases": [],
+    "nation": ["Italy"],
+    "type": ["Heavy Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Kleines Kettenkraftrad HK 101",
+    "prefix": "kettenkrad",
+    "aliases": ["kettenkrad", "sd.kfz. 2", "sonderkraftfahrzeug 2", "kettenkraftrad", "hk101", "kleines kettenkraftrad"],
+    "nation": ["Germany"],
+    "type": ["Half-Tracked Motorcycle", "Half-Tracked Gun Tractor"],
+    "era": "WW2"
+  },
+  {
+    "name": "FCM 1A",
+    "prefix": "fcm1a",
+    "aliases": [],
+    "nation": ["France"],
+    "type": ["Heavy Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Tsar Tank",
+    "prefix": "tsartank",
+    "aliases": ["Netopyr'", "Lebedenko Tank"],
+    "nation": ["Russia"],
+    "type": ["Tank?"],
+    "era": "WW1"
+  },
+  {
+    "name": "Skeleton Tank",
+    "prefix": "skeletontank",
+    "aliases": ["spider tank", "spooky scary skeletons"],
+    "nation": ["United States"],
+    "type": ["Tank"],
+    "era": "WW1"
+  },
+  {
+    "name": "Obusier 220mm de St Chamond sur affût-chenilles Saint Chamond",
+    "prefix": "obusier220",
+    "aliases": ["saint chamond 220", "st. chamond 220", "saint chamond 220mm", "st. chamond 220mm", "Obusier 220mm saint chamond", "Obusier 220mm st.chamond"],
+    "nation": ["France"],
+    "type": ["SPG"],
+    "era": "WW1"
+  },
+  {
+    "name": "Mortier 280 mm TR de Schneider sur affût-chenilles Saint Chamond",
+    "prefix": "mortier280",
+    "aliases": ["saint chamond 220", "st. chamond 220", "saint chamond 220mm", "st. chamond 220mm", "Obusier 220mm saint chamond", "Obusier 220mm st.chamond"],
+    "nation": ["France"],
+    "type": ["SPG"],
+    "era": "WW1"
+  },
+  {
+    "name": "Canon de 220mm L Mle1917 Schneider (FAHM)",
+    "prefix": "canon220",
+    "aliases": ["canon 220", "canon 220 mle1917", "220mm mle1917", "canon 220mm", "canon 220mm mle1917", "shitbox"],
+    "nation": ["France"],
+    "type": ["SPG"],
+    "era": "WW1"
+  },
+  {
+    "name": "Canon de 194mm GPF",
+    "prefix": "canon194",
+    "aliases": ["saint chamond 194", "saint chamond 194mm", "canon 194", "canon 194 GPF", "canon de 194", "canon 194mm", "canon 194mm GPF", "canon de 194mm"],
+    "nation": ["France"],
+    "type": ["SPG"],
+    "era": "WW1"
+  },
+  {
+    "name": "Boirault Machine",
+    "prefix": "boiraultmachine",
+    "aliases": ["diplodocus militaris"],
+    "nation": ["France"],
+    "type": ["Tank?"],
+    "era": "WW1"
+  },
+  {
+    "name": "Carro Armato L3/33-35",
+    "prefix": "l333",
+    "aliases": ["cv-33", "cv-35", "l3/35", "l3/33"],
+    "nation": ["France"],
+    "type": ["Tankette"],
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer IV H ZiS-3 (Only in Bulgaria)",
+    "prefix": "panzer476",
+    "aliases": ["#only in bulgaria", "Panzer IV H ZiS-3", "Panzer IV H ZiS-3", "panzer 4 76", "panzer 4 76mm", "panzer IV 76", "panzer IV 76mm"],
+    "nation": ["Bulgaria"],
+    "type": ["Medium Tank"],
+    "era": "WW2"
   }
 ]

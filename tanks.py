@@ -9,14 +9,14 @@ IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 
 
 def find_images(prefix: str) -> list[str]:
-    """All files named <prefix>.ext, <prefix>_1.ext, <prefix>_2.ext ... in IMAGE_DIR."""
+    """All files named <prefix>.ext, <prefix> (1).ext, <prefix> (2).ext ... in IMAGE_DIR."""
     wanted = normalize(prefix)
     found = []
     for f in IMAGE_DIR.iterdir():
         if not f.is_file() or f.suffix.lower() not in IMAGE_EXTENSIONS:
             continue
-        # split "tiger1_2" into base "tiger1" and number 2
-        m = re.fullmatch(r"(.*?)(?:_(\d+))?", f.stem)
+        # splits "tiger1 (2)" into base "tiger1" and number 2
+        m = re.fullmatch(r"(.*?)(?:\s*\((\d+)\))?", f.stem)
         if normalize(m.group(1)) == wanted:
             found.append((int(m.group(2) or 0), f.name))
     return [name for _, name in sorted(found)]
