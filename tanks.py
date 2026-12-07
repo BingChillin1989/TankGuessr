@@ -2,6 +2,7 @@ import json
 import re
 import unicodedata
 import discord
+import time
 
 from config import IMAGE_DIR, TANKS_FILE
 
@@ -49,6 +50,17 @@ def load_tanks() -> list[dict]:
             valid.append(tank)
     return valid
 
+
+_cache = {"time": 0.0, "tanks": []}
+
+
+def cached_tanks(max_age: float = 30.0) -> list[dict]:
+    """load_tanks(), but reuses the result for max_age seconds.
+    Use for autocomplete, which fires on every keystroke."""
+    if time.monotonic() - _cache["time"] > max_age:
+        _cache["tanks"] = load_tanks()
+        _cache["time"] = time.monotonic()
+    return _cache["tanks"]
 
 # Letters that don't decompose into base letter + accent
 SPECIAL_CHARS = str.maketrans({

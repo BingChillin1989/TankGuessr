@@ -176,6 +176,14 @@
     "era": "WW2"
   },
   {
+    "name": "Panzer IV/70 (A)",
+    "prefix": "panzer470a",
+    "aliases": ["panzer 4/70 (a)"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
     "name": "Jagdpanzer 38(t)",
     "prefix": "hetzer",
     "aliases": ["hetzer", "tutel", "jgpz 38(t)"],
@@ -464,6 +472,14 @@
     "era": "WW1"
   },
   {
+    "name": "Schneider CA1",
+    "prefix": "schneiderca1",
+    "aliases": ["CA1"],
+    "nation": ["France"],
+    "type": ["Medium Tank"],
+    "era": "WW1"
+  },
+  {
     "name": "Saint Chamond",
     "prefix": "saintchamond",
     "aliases": ["st. chamond"],
@@ -501,6 +517,30 @@
     "aliases": ["ft gassy", "ft-17 gassy", "ft smoke", "ft-17 smoke", "ft gas", "ft-17 gas", "renault ft gas", "renault ft-17 gas"],
     "nation": ["Poland"],
     "type": ["Support tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Fiat 3000 Modello 21 (L5/21)",
+    "prefix": "fiat3000",
+    "aliases": ["fiat 3000", "fiat 3000 mod 21", "l5/21"],
+    "nation": ["Italy"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Fiat 3000 Modello 30 (L5/30)",
+    "prefix": "fiatmod30",
+    "aliases": ["fiat 3000 mod 30", "fiat 3000 37", "fiat 3000 37mm", "L5/30"],
+    "nation": ["Italy"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Semovente da 105/14",
+    "prefix": "semovente10514",
+    "aliases": ["semovente 105/14", "renault ft 105", "ft 105", "renault ft 105/14", "ft 105/14", "renault ft 105mm", "ft 105mm"],
+    "nation": ["Italy"],
+    "type": ["Light Tank"],
     "era": "Interwar"
   },
   {
@@ -587,7 +627,7 @@
     "name": "Carro Armato L3/33-35",
     "prefix": "l333",
     "aliases": ["cv-33", "cv-35", "l3/35", "l3/33"],
-    "nation": ["France"],
+    "nation": ["Italy"],
     "type": ["Tankette"],
     "era": "WW2"
   },
@@ -597,6 +637,70 @@
     "aliases": ["#only in bulgaria", "Panzer IV H ZiS-3", "Panzer IV H ZiS-3", "panzer 4 76", "panzer 4 76mm", "panzer IV 76", "panzer IV 76mm"],
     "nation": ["Bulgaria"],
     "type": ["Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "AC1 Sentinel",
+    "prefix": "sentinel",
+    "aliases": ["AC1", "Sentinel"],
+    "nation": ["Australia"],
+    "type": ["Cruiser Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "AC3 Thunderbolt",
+    "prefix": "thunderbolt",
+    "aliases": ["AC3", "thunderbolt"],
+    "nation": ["Australia"],
+    "type": ["Cruiser Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "AMC-35 (ACG-1)",
+    "prefix": "amc35",
+    "aliases": ["amc-35", "acg-1"],
+    "nation": ["France"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Vickers Mark E Type A",
+    "prefix": "vickersmarketypea",
+    "aliases": ["vickers 6-ton type a", "vickers e type a", "vickers mk. e type a"],
+    "nation": ["United Kingdom"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Vickers Mark E Type B",
+    "prefix": "vickersmarketypeb",
+    "aliases": ["vickers 6-ton type b", "vickers e type b", "vickers mk. e type b"],
+    "nation": ["United Kingdom"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Vickers Mark F",
+    "prefix": "vickersmarkf",
+    "aliases": ["vickers 6-ton", "vickers mk. f"],
+    "nation": ["United Kingdom"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Renault R35",
+    "prefix": "r35",
+    "aliases": ["r35"],
+    "nation": ["France"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Renault R40",
+    "prefix": "r40",
+    "aliases": ["r40"],
+    "nation": ["France"],
+    "type": ["Light Tank"],
     "era": "WW2"
   }
 ]

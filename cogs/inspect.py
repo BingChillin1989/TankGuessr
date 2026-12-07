@@ -8,7 +8,7 @@ from discord.ext import commands
 import database
 from blur import make_pixelated
 from config import IMAGE_DIR
-from tanks import as_list, is_correct_guess, load_tanks, normalize
+from tanks import as_list, is_correct_guess, load_tanks, normalize, cached_tanks
 
 
 def shorten(text: str, limit: int = 1000) -> str:
@@ -134,7 +134,7 @@ class Inspect(commands.Cog):
     @inspect.autocomplete("tank")
     async def tank_autocomplete(self, interaction: discord.Interaction, current: str):
         try:
-            tanks = load_tanks()
+            tanks = cached_tanks()
         except (FileNotFoundError, json.JSONDecodeError):
             return []
         wanted = normalize(current)

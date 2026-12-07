@@ -10,7 +10,7 @@ from typing import Optional
 from config import AUTOPLAY_DELAY, AUTOPLAY_MAX_IDLE
 from game import Game
 from session import GameSession
-from tanks import load_tanks, filter_tanks, all_values, normalize
+from tanks import load_tanks, filter_tanks, all_values, normalize, cached_tanks
 
 
 class Play(commands.Cog):
@@ -104,7 +104,7 @@ class Play(commands.Cog):
 
     async def _suggest(self, field: str, current: str):
         try:
-            values = all_values(load_tanks(), field)
+            values = all_values(cached_tanks(), field)
         except (FileNotFoundError, json.JSONDecodeError):
             return []
         wanted = normalize(current)

@@ -9,7 +9,7 @@ import database
 intents = discord.Intents.default()
 intents.message_content = True  # needed to read guesses
 
-EXTENSIONS = ["cogs.ping", "cogs.play", "cogs.scores", "cogs.inspect", "cogs.tanklist"]
+EXTENSIONS = ["cogs.ping", "cogs.play", "cogs.scores", "cogs.inspect", "cogs.tanklist", "cogs.typemessage"]
 
 
 class TankBot(commands.Bot):
