@@ -42,16 +42,17 @@ async def on_ready():
 
 @bot.tree.error
 async def on_app_command_error(interaction: discord.Interaction, error):
-    # Print the full error in the terminal so you can still debug it
     traceback.print_exception(type(error), error, error.__traceback__)
 
     text = "Something went wrong. Please try again."
-    if interaction.response.is_done():
-        message = await interaction.followup.send(text)
-        await message.delete(delay=10)
-    else:
-        await interaction.response.send_message(text, ephemeral=True)
-
+    try:
+        if interaction.response.is_done():
+            message = await interaction.followup.send(text)
+            await message.delete(delay=10)
+        else:
+            await interaction.response.send_message(text, ephemeral=True)
+    except discord.NotFound:
+        pass   # the interaction expired, so there's nobody to reply to
 
 if __name__ == "__main__":
     bot.run(config.TOKEN)

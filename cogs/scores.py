@@ -6,7 +6,7 @@ from discord import app_commands
 from discord.ext import commands
 
 import database
-from tanks import load_tanks
+from tanks import cached_tanks, load_tanks
 
 class Scores(commands.Cog):
     def __init__(self, bot):
@@ -51,9 +51,10 @@ class Scores(commands.Cog):
             )
             return
 
-        # Tanks guessed out of all tanks currently in the list
+        await interaction.response.defer()   # buys 15 minutes instead of 3 seconds
+
         try:
-            all_names = {t["name"] for t in load_tanks()}
+            all_names = {t["name"] for t in cached_tanks()}
             guessed = len(data["guessed_tanks"] & all_names)
             tanks_text = f"{guessed} / {len(all_names)}"
         except (FileNotFoundError, json.JSONDecodeError):
@@ -87,7 +88,7 @@ class Scores(commands.Cog):
             inline=False,
         )
 
-        await interaction.response.send_message(embed=embed)
+        await interaction.followup.send(embed=embed)
 
 
 async def setup(bot):

@@ -4,22 +4,25 @@ import unicodedata
 import discord
 import time
 
+from pathlib import Path
 from config import IMAGE_DIR, TANKS_FILE
 
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
 
 
-def find_images(prefix: str) -> list[str]:
-    """All files named <prefix>.ext, <prefix> (1).ext, <prefix> (2).ext ... in IMAGE_DIR."""
+def list_image_files() -> list[str]:
+    return [f.name for f in IMAGE_DIR.iterdir()
+            if f.is_file() and f.suffix.lower() in IMAGE_EXTENSIONS]
+
+
+def find_images(prefix: str, files: list[str] | None = None) -> list[str]:
+    """All files named <prefix>.ext, <prefix> (1).ext, ... Pass `files` to avoid re-reading the folder."""
     wanted = normalize(prefix)
     found = []
-    for f in IMAGE_DIR.iterdir():
-        if not f.is_file() or f.suffix.lower() not in IMAGE_EXTENSIONS:
-            continue
-        # splits "tiger1 (2)" into base "tiger1" and number 2
-        m = re.fullmatch(r"(.*?)(?:\s*\((\d+)\))?", f.stem)
+    for name in (files if files is not None else list_image_files()):
+        m = re.fullmatch(r"(.*?)(?:\s*\((\d+)\))?", Path(name).stem)
         if normalize(m.group(1)) == wanted:
-            found.append((int(m.group(2) or 0), f.name))
+            found.append((int(m.group(2) or 0), name))
     return [name for _, name in sorted(found)]
 
 
@@ -28,6 +31,7 @@ def load_tanks() -> list[dict]:
     with open(TANKS_FILE, encoding="utf-8") as f:
         tanks = json.load(f)
 
+    files = list_image_files()
     valid = []
     for tank in tanks:
         names = tank.get("images") or tank.get("image") or []
@@ -56,7 +60,7 @@ _cache = {"time": 0.0, "tanks": []}
 
 def cached_tanks(max_age: float = 30.0) -> list[dict]:
     """load_tanks(), but reuses the result for max_age seconds.
-    Use for autocomplete, which fires on every keystroke."""
+    Used for autocomplete, which fires on every keystroke."""
     if time.monotonic() - _cache["time"] > max_age:
         _cache["tanks"] = load_tanks()
         _cache["time"] = time.monotonic()

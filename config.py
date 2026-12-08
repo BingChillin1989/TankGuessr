@@ -17,7 +17,7 @@ IMAGE_DIR = Path("images")
 DISPLAY_WIDTH = 640  # all images are scaled to this width
 STAGES = [48, 64, 96, 128, 192]
 
-ROUND_TIMEOUT = 60          # seconds a round lasts
+ROUND_TIMEOUT = 120          # seconds a round lasts
 WARNING_TIMES = [30, 10]    # post a warning when this many seconds are left
 
 # One score per stage (must be the same length as STAGES)

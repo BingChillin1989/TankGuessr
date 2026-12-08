@@ -48,17 +48,25 @@
     "era": "WW2"
   },
   {
-    "name": "Panther D",
+    "name": "Panther Ausf.D",
     "prefix": "pantherd",
-    "aliases": ["Panzerkampfwagen V Ausf.D", "Panzerkampfwagen 5 Ausf.D", "Pz.Kpfw.5 D", "Pz.Kpfw.V D"],
+    "aliases": ["Panther D", "Panzerkampfwagen V Ausf.D", "Panzerkampfwagen 5 Ausf.D", "Pz.Kpfw.5 D", "Pz.Kpfw.V D"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
-    "name": "Panther G",
+    "name": "Panther Ausf.G",
     "prefix": "pantherg",
-    "aliases": ["Panzerkampfwagen V Ausf.G", "Panzerkampfwagen 5 Ausf.G", "Pz.Kpfw.5 G", "Pz.Kpfw.V G"],
+    "aliases": ["Panther G", "Panzerkampfwagen V Ausf.G", "Panzerkampfwagen 5 Ausf.G", "Pz.Kpfw.5 G", "Pz.Kpfw.V G"],
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Panther Ausf.F",
+    "prefix": "pantherf",
+    "aliases": ["Panther F", "Panzerkampfwagen V Ausf.F", "Panzerkampfwagen 5 Ausf.F", "Pz.Kpfw.5 F", "Pz.Kpfw.V F"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
     "era": "WW2"
@@ -112,19 +120,59 @@
     "era": "WW2"
   },
   {
-    "name": "StuG III F",
+    "name": "StuG III Ausf.A/B",
+    "prefix": "stug3af",
+    "aliases": ["stug III A", "stug 3 A", "sturmgeschütz 3 A", "sturmgeschütz III A", "stug 3 ausf.A", "stug III ausf.A", "stug III B", "stug 3 B", "sturmgeschütz 3 B", "sturmgeschütz III B", "stug 3 ausf.B", "stug III ausf.B"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "StuG III Ausf.C/D",
+    "prefix": "stug3cd",
+    "aliases": ["stug III C", "stug 3 C", "sturmgeschütz 3 C", "sturmgeschütz III C", "stug 3 ausf.C", "stug III ausf.C", "stug III D", "stug 3 D", "sturmgeschütz 3 D", "sturmgeschütz III D", "stug 3 ausf.D", "stug III ausf.D"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "StuG III Ausf.E",
+    "prefix": "stug3e",
+    "aliases": ["stug 3 E", "stug III E", "sturmgeschütz 3 E", "sturmgeschütz III E"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "StuG III Ausf.F",
     "prefix": "stug3f",
-    "aliases": ["stug 3 F", "sturmgeschütz 3 F", "sturmgeschütz III F"],
+    "aliases": ["stug 3 F", "stug III F", "sturmgeschütz 3 F", "sturmgeschütz III F"],
     "nation": ["Germany"],
     "type": ["Assault Gun", "Tank Destroyer"],
     "era": "WW2"
   },
   {
-    "name": "StuG III G",
+    "name": "StuG III Ausf.G",
     "prefix": "stug3g",
-    "aliases": ["stug 3 G", "sturmgeschütz 3 G", "sturmgeschütz III G"],
+    "aliases": ["stug 3 G", "stug III G", "sturmgeschütz 3 G", "sturmgeschütz III G"],
     "nation": ["Germany"],
     "type": ["Assault Gun", "Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "StuIG 33",
+    "prefix": "stuig33",
+    "aliases": ["sturminfanteriegeschütz 33"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "StuH 42",
+    "prefix": "stuh42",
+    "aliases": ["10.5 cm Sturmhaubitze 42", "10.5 cm stuh", "stuh III","stuh 3", "sturmhaubitze 42", "sturmhaubitze III"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "SPG"],
     "era": "WW2"
   },
   {
@@ -136,33 +184,57 @@
     "era": "WW2"
   },
   {
-    "name": "Panzer IV D",
+    "name": "Panzer IV Ausf.A",
+    "prefix": "panzer4a",
+    "aliases": ["panzerkampfwagen IV A", "panzerkampfwagen 4 A", "pz IV A", "pz 4 A", "panzer 4 A", "panzer IV A"],
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Panzer IV Ausf.B/C",
+    "prefix": "panzer4bc",
+    "aliases": ["panzerkampfwagen IV B", "panzerkampfwagen 4 B", "pz IV B", "pz 4 B", "panzer 4 B", "panzer IV B", "panzerkampfwagen IV C", "panzerkampfwagen 4 C", "pz IV C", "pz 4 C", "panzer 4 C", "panzer IV C"],
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Panzer IV Ausf.D",
     "prefix": "panzer4d",
-    "aliases": ["panzerkampfwagen IV D", "panzerkampfwagen 4 D", "pz IV D", "pz 4 D", "panzer 4 D"],
+    "aliases": ["panzerkampfwagen IV D", "panzerkampfwagen 4 D", "pz IV D", "pz 4 D", "panzer 4 D", "panzer IV D"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
-    "name": "Panzer IV G",
-    "prefix": "panzer4g",
-    "aliases": ["panzerkampfwagen IV G", "panzerkampfwagen 4 G", "pz IV G", "pz 4 G", "panzer 4 G"],
+    "name": "Panzer IV Ausf.E",
+    "prefix": "panzer4e",
+    "aliases": ["panzerkampfwagen IV E", "panzerkampfwagen 4 E", "pz IV E", "pz 4 E", "panzer 4 E", "panzer IV E"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
-    "name": "Panzer IV H",
-    "prefix": "panzer4h",
-    "aliases": ["panzerkampfwagen IV H", "panzerkampfwagen 4 H", "pz IV H", "pz 4 H", "panzer 4 H"],
+    "name": "Panzer IV Ausf.F",
+    "prefix": "panzer4f",
+    "aliases": ["panzerkampfwagen IV F", "panzerkampfwagen 4 F", "pz IV F", "pz 4 F", "panzer 4 F", "panzer IV F"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
     "era": "WW2"
   },
   {
-    "name": "Panzer IV J",
+    "name": "Panzer IV Ausf.G/H",
+    "prefix": "panzer4gh",
+    "aliases": ["panzerkampfwagen IV G", "panzerkampfwagen 4 G", "pz IV G", "pz 4 G", "panzer 4 G", "panzer IV G", "panzerkampfwagen IV H", "panzerkampfwagen 4 H", "pz IV H", "pz 4 H", "panzer 4 H", "panzer IV H"],
+    "nation": ["Germany"],
+    "type": ["Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer IV Ausf.J",
     "prefix": "panzer4j",
-    "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J", "panzer 4 J"],
+    "aliases": ["panzerkampfwagen IV J", "panzerkampfwagen 4 J", "pz IV J", "pz 4 J", "panzer 4 J", "panzer IV G"],
     "nation": ["Germany"],
     "type": ["Medium Tank"],
     "era": "WW2"
@@ -184,9 +256,33 @@
     "era": "WW2"
   },
   {
-    "name": "Jagdpanzer 38(t)",
+    "name": "Sturmpanzer IV (Brummbär)",
+    "prefix": "brummbar",
+    "aliases": ["brummbär", "stupa", "sturmpanzer 4", "sturmpanzer IV", "sturmpanzer 43"],
+    "nation": ["Germany"],
+    "type": ["Assault Gun", "SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Nashorn",
+    "prefix": "nashorn",
+    "aliases": ["hornisse"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Hummel",
+    "prefix": "hummel",
+    "aliases": [],
+    "nation": ["Germany"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Jagdpanzer 38",
     "prefix": "hetzer",
-    "aliases": ["hetzer", "tutel", "jgpz 38(t)"],
+    "aliases": ["hetzer", "tutel", "jgpz 38", "jagdpanzer 38(t)"],
     "nation": ["Germany"],
     "type": ["Tank Destroyer"],
     "era": "WW2"
@@ -692,7 +788,7 @@
     "prefix": "r35",
     "aliases": ["r35"],
     "nation": ["France"],
-    "type": ["Light Tank"],
+    "type": ["Infantry Tank", "Light Tank"],
     "era": "Interwar"
   },
   {
@@ -700,7 +796,335 @@
     "prefix": "r40",
     "aliases": ["r40"],
     "nation": ["France"],
+    "type": ["Infantry Tank", "Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Somua S35",
+    "prefix": "somuas35",
+    "aliases": ["s35", "somua 35"],
+    "nation": ["France"],
+    "type": ["Cavalry Tank", "Medium Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Sau 40",
+    "prefix": "sau40",
+    "aliases": [],
+    "nation": ["France"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Hotchkiss H35/38/39",
+    "prefix": "h35",
+    "aliases": ["h35", "h38", "h39", "hotchkiss h35", "hotchkiss h38", "hotchkiss h39"],
+    "nation": ["France"],
+    "type": ["Cavalry Tank", "Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "LT vz. 35 [Panzer 35(t)]",
+    "prefix": "panzer35t",
+    "aliases": ["lt-35", "lt vz. 35", "panzer 35 (t)", "panzerkampfwagen 35 (t)", "pz. 35 (t)"],
+    "nation": ["Czechoslovakia", "Germany"],
     "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "TACAM R-2",
+    "prefix": "tacamr2",
+    "aliases": [],
+    "nation": ["Romania"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "LTH",
+    "prefix": "lth",
+    "aliases": [],
+    "nation": ["Czechoslovakia", "Switzerland"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "LTP (Tanque 38/39)",
+    "prefix": "ltp",
+    "aliases": [],
+    "nation": ["Czechoslovakia", "Peru"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "LTL (LT-40)",
+    "prefix": "lt40",
+    "aliases": ["ltl", "lt-40"],
+    "nation": ["Czechoslovakia", "Lithuania"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "LT vz. 38 [Panzer 38(t)]",
+    "prefix": "pz38t",
+    "aliases": ["lt-38", "lt vz. 38", "panzer 38 (t)", "panzerkampfwagen 38 (t)", "pz. 38 (t)"],
+    "nation": ["Czechoslovakia", "Germany"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer 38(t) n.A.",
+    "prefix": "panzer38tna",
+    "aliases": ["panzer 38 (t) neuer art", "panzerkampfwagen 38 (t) n.a.", "pz. 38 (t) n.a."],
+    "nation": ["Germany", "Czechoslovakia"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Marder III",
+    "prefix": "marder3a",
+    "aliases": ["marder 3"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Marder III Ausf.H",
+    "prefix": "marder3h",
+    "aliases": ["marder 3 h", "marder III h", "marder 3 ausf. h"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Marder III Ausf.M",
+    "prefix": "marder3m",
+    "aliases": ["marder 3 m", "marder III m", "marder 3 ausf. m"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Grille Ausf.H",
+    "prefix": "grilleh",
+    "aliases": ["grille h"],
+    "nation": ["Germany"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Grille Ausf.K",
+    "prefix": "grillek",
+    "aliases": ["grille k"],
+    "nation": ["Germany"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Nahkampfkanone 1",
+    "prefix": "nkk1",
+    "aliases": ["nkk 1", "nahkampf cannon 1"],
+    "nation": ["Switzerland"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Nahkampfkanone 2",
+    "prefix": "nkk2",
+    "aliases": ["nkk 2", "nahkampf cannon 2"],
+    "nation": ["Switzerland"],
+    "type": ["Tank Destroyer"],
+    "era": "Cold War"
+  },
+  {
+    "name": "Panzer I Ausf.A",
+    "prefix": "panzer1a",
+    "aliases": ["panzer 1 a", "panzer I a", "panzerkampfwagen 1 a", "panzerkampfwagen I a", "pz 1 a", "pz I a"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Panzer I Ausf.B",
+    "prefix": "panzer1b",
+    "aliases": ["panzer 1 b", "panzer I b", "panzerkampfwagen 1 b", "panzerkampfwagen I b", "pz 1 b", "pz I b"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Panzer I Ausf.C",
+    "prefix": "panzer1c",
+    "aliases": ["panzer 1 c", "panzer I c", "panzerkampfwagen 1 c", "panzerkampfwagen I c", "pz 1 c", "pz I c"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer I Ausf.F",
+    "prefix": "panzer1f",
+    "aliases": ["panzer 1 f", "panzer I f", "panzerkampfwagen 1 f", "panzerkampfwagen I f", "pz 1 f", "pz I f"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Panzer I Ausf.B mit 7.5 cm StuK 40",
+    "prefix": "panzer175",
+    "aliases": ["heilige scheiße", "panzerjäger 1b", "panzerjäger Ib", "panzer 1 b stuk", "panzer I b stuk", "panzer 1 b stuk 40", "panzer I b stuk 40", "panzer 1 b 75", "panzer I b 75", "panzerkampfwagen 1 b 75", "panzerkampfwagen I b 75", "pz 1 b 75", "pz I b 75", "panzer 1 75", "panzer I 75", "panzerkampfwagen 1 75", "panzerkampfwagen I 75", "pz 1 75", "pz I 75"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "15 cm sIG 33 (Sf) auf Panzer I Ausf B",
+    "prefix": "bison",
+    "aliases": ["sturmpanzer I bison", "sturmpanzer 1 bison", "bison", "sturmpanzer I", "sturmpanzer 1", "pz 1 15cm", "pz I 15cm", "panzer 1 15cm", "panzer I 15cm"],
+    "nation": ["Germany"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Panzerjäger I",
+    "prefix": "panzerjager1",
+    "aliases": ["panzerjäger 1", "panzerjaeger I", "panzerjaeger 1", "panzerjager I", "panzerjager 1"],
+    "nation": ["Germany"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Leichttraktor",
+    "prefix": "leichttraktor",
+    "aliases": ["light tractor"],
+    "nation": ["Germany"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "Semovente L40 da 47/32",
+    "prefix": "semovente4732",
+    "aliases": ["semovente da 47/32", "semovente 47/32", "semovente L40 47/32"],
+    "nation": ["Italy"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "SU-122",
+    "prefix": "su122",
+    "aliases": [],
+    "nation": ["USSR"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "SG-122",
+    "prefix": "sg122",
+    "aliases": [],
+    "nation": ["USSR"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "T-34/57",
+    "prefix": "t3457",
+    "aliases": [],
+    "nation": ["USSR"],
+    "type": ["Tank Destroyer", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "SU-85",
+    "prefix": "su85",
+    "aliases": [],
+    "nation": ["USSR"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "SU-100",
+    "prefix": "su100",
+    "aliases": [],
+    "nation": ["USSR"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "M2A2 Stuart",
+    "prefix": "m2a2stuart",
+    "aliases": ["m2a2", "m2a2 light", "m2a2 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "M2A3 Stuart",
+    "prefix": "m2a3stuart",
+    "aliases": ["m2a3", "m2a3 light", "m2a3 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "M2A4 Stuart",
+    "prefix": "m2a4stuart",
+    "aliases": ["m2a4", "m2a4 light", "m2a4 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "Interwar"
+  },
+  {
+    "name": "M3 Stuart",
+    "prefix": "m3stuart",
+    "aliases": ["m3", "m3 light", "m3 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "M3A1 Stuart",
+    "prefix": "m3a1stuart",
+    "aliases": ["m3a1", "m3a1 light", "m3a1 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "M3A3 Stuart",
+    "prefix": "m3a3stuart",
+    "aliases": ["m3a3", "m3a3 light", "m3a3 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "M5 Stuart",
+    "prefix": "m5stuart",
+    "aliases": ["m5", "m5 light", "m5 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "M5A1 Stuart",
+    "prefix": "m5stuart",
+    "aliases": ["m5a1", "m5a1 light", "m5a1 light tank"],
+    "nation": ["United States"],
+    "type": ["Light Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "M8 Scott",
+    "prefix": "m8scott",
+    "aliases": ["m8 hmc" ,"hmc m8"],
+    "nation": ["United States"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "75 mm Gun M3 on 75 mm HMG M8",
+    "prefix": "m8a1scott",
+    "aliases": ["m8a1", "m8a1 gmc"],
+    "nation": ["United States"],
+    "type": ["Tank Destroyer"],
     "era": "WW2"
   }
 ]

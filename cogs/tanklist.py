@@ -1,3 +1,4 @@
+import asyncio
 import json
 
 import discord
@@ -5,7 +6,7 @@ from discord import app_commands
 from discord.ext import commands
 
 import database
-from tanks import load_tanks
+from tanks import cached_tanks, load_tanks
 
 PER_PAGE = 30
 
@@ -76,17 +77,15 @@ class TankList(commands.Cog):
     ])
     @app_commands.guild_only()
     async def tanklist(self, interaction: discord.Interaction, show: str = "rate"):
+        await interaction.response.defer()   # answer Discord first
+
         try:
-            tanks = load_tanks()
+            tanks = await asyncio.to_thread(load_tanks)   # don't block the bot
         except (FileNotFoundError, json.JSONDecodeError):
-            await interaction.response.send_message(
-                "Couldn't read the tank list.", ephemeral=True
-            )
+            await interaction.followup.send("Couldn't read the tank list.", ephemeral=True)
             return
         if not tanks:
-            await interaction.response.send_message(
-                "No tanks with valid images found.", ephemeral=True
-            )
+            await interaction.followup.send("No tanks with valid images found.", ephemeral=True)
             return
 
         stats = database.get_all_tank_stats(interaction.guild_id)
@@ -124,7 +123,7 @@ class TankList(commands.Cog):
         kwargs = dict(embed=view.build_embed())
         if len(view.pages) > 1:      # no buttons needed for a single page
             kwargs["view"] = view
-        await interaction.response.send_message(**kwargs)
+        await interaction.followup.send(**kwargs)
 
 
 async def setup(bot):
