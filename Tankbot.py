@@ -2,6 +2,7 @@ import traceback
 
 import discord
 from discord.ext import commands
+from tanks import cached_tanks
 
 import config
 import database
@@ -30,6 +31,10 @@ class TankBot(commands.Bot):
         self.tree.copy_global_to(guild=config.TEST_GUILD)
         synced = await self.tree.sync(guild=config.TEST_GUILD)
         print(f"Synced {len(synced)} command(s) to the test server")
+        try:
+            cached_tanks()
+        except (FileNotFoundError, ValueError) as e:   # JSONDecodeError is a ValueError
+            print(f"Tank list not loaded: {e}")
 
 
 bot = TankBot()

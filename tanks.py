@@ -2,7 +2,6 @@ import json
 import re
 import unicodedata
 import discord
-import time
 
 from pathlib import Path
 from config import IMAGE_DIR, TANKS_FILE
@@ -55,15 +54,16 @@ def load_tanks() -> list[dict]:
     return valid
 
 
-_cache = {"time": 0.0, "tanks": []}
+_cache = {"stamp": None, "tanks": []}
 
 
-def cached_tanks(max_age: float = 30.0) -> list[dict]:
-    """load_tanks(), but reuses the result for max_age seconds.
-    Used for autocomplete, which fires on every keystroke."""
-    if time.monotonic() - _cache["time"] > max_age:
+def cached_tanks() -> list[dict]:
+    """Same result as load_tanks(), but only re-reads when the JSON file
+    or the images folder has changed since the last load."""
+    stamp = (TANKS_FILE.stat().st_mtime_ns, IMAGE_DIR.stat().st_mtime_ns)
+    if stamp != _cache["stamp"]:
         _cache["tanks"] = load_tanks()
-        _cache["time"] = time.monotonic()
+        _cache["stamp"] = stamp
     return _cache["tanks"]
 
 # Letters that don't decompose into base letter + accent

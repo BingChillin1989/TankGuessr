@@ -10,7 +10,7 @@ from typing import Optional
 from config import AUTOPLAY_DELAY, AUTOPLAY_MAX_IDLE
 from game import Game
 from session import GameSession
-from tanks import load_tanks, filter_tanks, all_values, normalize, cached_tanks
+from tanks import filter_tanks, all_values, normalize, cached_tanks
 
 
 class Play(commands.Cog):
@@ -45,7 +45,7 @@ class Play(commands.Cog):
                 await channel.send(text)
 
         try:
-            tanks = load_tanks()
+            tanks = cached_tanks()
         except (FileNotFoundError, json.JSONDecodeError) as e:
             print(f"Error loading tanklist.json: {e}")
             await say("Couldn't read `tanklist.json`. Check the console.")

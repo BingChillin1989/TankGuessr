@@ -6,7 +6,7 @@ from discord import app_commands
 from discord.ext import commands
 
 import database
-from tanks import cached_tanks, load_tanks
+from tanks import cached_tanks
 
 PER_PAGE = 30
 
@@ -80,7 +80,7 @@ class TankList(commands.Cog):
         await interaction.response.defer()   # answer Discord first
 
         try:
-            tanks = await asyncio.to_thread(load_tanks)   # don't block the bot
+            tanks = await asyncio.to_thread(cached_tanks)   # don't block the bot
         except (FileNotFoundError, json.JSONDecodeError):
             await interaction.followup.send("Couldn't read the tank list.", ephemeral=True)
             return

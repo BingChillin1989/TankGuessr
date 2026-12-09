@@ -6,7 +6,7 @@ from discord import app_commands
 from discord.ext import commands
 
 import database
-from tanks import cached_tanks, load_tanks
+from tanks import cached_tanks
 
 class Scores(commands.Cog):
     def __init__(self, bot):

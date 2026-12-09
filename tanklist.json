@@ -121,7 +121,7 @@
   },
   {
     "name": "StuG III Ausf.A/B",
-    "prefix": "stug3af",
+    "prefix": "stug3ab",
     "aliases": ["stug III A", "stug 3 A", "sturmgeschütz 3 A", "sturmgeschütz III A", "stug 3 ausf.A", "stug III ausf.A", "stug III B", "stug 3 B", "sturmgeschütz 3 B", "sturmgeschütz III B", "stug 3 ausf.B", "stug III ausf.B"],
     "nation": ["Germany"],
     "type": ["Assault Gun", "SPG"],
@@ -1105,7 +1105,7 @@
   },
   {
     "name": "M5A1 Stuart",
-    "prefix": "m5stuart",
+    "prefix": "m5a1stuart",
     "aliases": ["m5a1", "m5a1 light", "m5a1 light tank"],
     "nation": ["United States"],
     "type": ["Light Tank"],

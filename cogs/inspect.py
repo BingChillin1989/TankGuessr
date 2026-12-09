@@ -8,7 +8,7 @@ from discord.ext import commands
 import database
 from blur import make_pixelated
 from config import IMAGE_DIR
-from tanks import as_list, is_correct_guess, load_tanks, normalize, cached_tanks
+from tanks import as_list, is_correct_guess, normalize, cached_tanks
 
 
 def shorten(text: str, limit: int = 1000) -> str:
@@ -101,7 +101,7 @@ class Inspect(commands.Cog):
             return
 
         try:
-            tanks = load_tanks()
+            tanks = cached_tanks()
         except (FileNotFoundError, json.JSONDecodeError):
             await interaction.response.send_message(
                 "Couldn't read the tank list.", ephemeral=True
