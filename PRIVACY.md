@@ -45,7 +45,7 @@ We do not use it for advertising, and we do not sell it.
 ## 5. Sharing
 
 We do not sell or share your data with third parties. The data is stored on a
-server rented from [HOSTING PROVIDER], which processes it on our behalf.
+server rented from Enzonic, which processes it on our behalf.
 Leaderboards and profiles are visible to other members of the server where
 you play, as that is the purpose of those features.
 
