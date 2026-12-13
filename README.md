@@ -4,8 +4,6 @@ This is a discord bot made for guessing tanks based on a blurred image down to t
 
 This bot was made because I've noticed that there are no tank/military vehicle guessing bots in discord fitting my criteria on a multitude of things, mainly in how images and accepted aliases of a vehicle are handled.
 
----
-
 ## How to play
 
 1. Type `/tank` in a channel.
