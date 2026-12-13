@@ -19,6 +19,8 @@ def connect():
 def init_db():
     """Create the tables, and add any columns that older databases lack."""
     with connect() as conn:
+        conn.execute("PRAGMA journal_mode=WAL")   # readers don't block writers
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_scores_rank ON scores (guild_id, points DESC)")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS scores (
                 guild_id   INTEGER NOT NULL,
@@ -202,3 +204,10 @@ def get_all_tank_stats(guild_id: int) -> dict[str, tuple[int, int]]:
             (guild_id,),
         ).fetchall()
     return {name: (appearances, correct) for name, appearances, correct in rows}
+
+
+def delete_guild(guild_id: int):
+    """Remove everything stored for one server."""
+    with connect() as conn:
+        for table in ("scores", "guessed_tanks", "tank_stats"):
+            conn.execute(f"DELETE FROM {table} WHERE guild_id = ?", (guild_id,))

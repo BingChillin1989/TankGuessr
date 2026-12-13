@@ -50,6 +50,7 @@ def load_tanks() -> list[dict]:
 
         if existing:
             tank["images"] = existing
+            tank["_accepted"] = {normalize(n) for n in [tank["name"], *tank.get("aliases", [])]}
             valid.append(tank)
     return valid
 
@@ -87,12 +88,13 @@ def normalize(text: str) -> str:
 
 
 def is_correct_guess(guess: str, tank: dict) -> bool:
-    """True if the guess matches the tank's name or any alias."""
     guess = normalize(guess)
     if not guess:
         return False
-    accepted = [tank["name"]] + tank.get("aliases", [])
-    return guess in {normalize(name) for name in accepted}
+    accepted = tank.get("_accepted")
+    if accepted is None:
+        accepted = {normalize(n) for n in [tank["name"], *tank.get("aliases", [])]}
+    return guess in accepted
 
 
 def primary_type(tank: dict) -> str | None:

@@ -91,6 +91,7 @@ class Inspect(commands.Cog):
     @app_commands.command(name="inspect", description="Look up a tank's info and photos")
     @app_commands.describe(tank="Tank name or alias")
     @app_commands.guild_only()
+    @app_commands.checks.cooldown(1, 4.0, key=lambda i: (i.guild_id, i.user.id))
     async def inspect(self, interaction: discord.Interaction, tank: str):
         # Otherwise players could look up the photos to cheat in a running round
         if interaction.channel_id in self.bot.games:

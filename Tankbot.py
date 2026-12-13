@@ -1,6 +1,7 @@
 import traceback
 
 import discord
+from discord import app_commands
 from discord.ext import commands
 from tanks import cached_tanks
 
@@ -10,7 +11,7 @@ import database
 intents = discord.Intents.default()
 intents.message_content = True  # needed to read guesses
 
-EXTENSIONS = ["cogs.ping", "cogs.play", "cogs.scores", "cogs.inspect", "cogs.tanklist", "cogs.typemessage"]
+EXTENSIONS = ["cogs.ping", "cogs.play", "cogs.scores", "cogs.inspect", "cogs.tanklist", "cogs.admin"]
 
 
 class TankBot(commands.Bot):
@@ -27,19 +28,15 @@ class TankBot(commands.Bot):
         database.init_db()
         for ext in EXTENSIONS:
             await self.load_extension(ext)
-
-        self.tree.copy_global_to(guild=config.TEST_GUILD)
-        synced = await self.tree.sync(guild=config.TEST_GUILD)
-        print(f"Synced {len(synced)} command(s) to the test server")
         try:
             cached_tanks()
-        except (FileNotFoundError, ValueError) as e:   # JSONDecodeError is a ValueError
+        except (FileNotFoundError, ValueError) as e:
             print(f"Tank list not loaded: {e}")
+
+    async def on_guild_remove(self, guild: discord.Guild):database.delete_guild(guild.id)
 
 
 bot = TankBot()
-
-
 @bot.event
 async def on_ready():
     print(f"Logged in as {bot.user} (ID: {bot.user.id})")
@@ -47,9 +44,13 @@ async def on_ready():
 
 @bot.tree.error
 async def on_app_command_error(interaction: discord.Interaction, error):
-    traceback.print_exception(type(error), error, error.__traceback__)
+    if isinstance(error, app_commands.CommandOnCooldown):
+        text = f"Slow down! Try again in {error.retry_after:.0f}s."
+    else:
+        # Print the full error in the terminal so you can still debug it
+        traceback.print_exception(type(error), error, error.__traceback__)
+        text = "Something went wrong. Please try again."
 
-    text = "Something went wrong. Please try again."
     try:
         if interaction.response.is_done():
             message = await interaction.followup.send(text)

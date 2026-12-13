@@ -2,9 +2,15 @@ import io
 from pathlib import Path
 
 from PIL import Image
-
+from functools import lru_cache
 from config import DISPLAY_WIDTH
 
+@lru_cache(maxsize=32)
+def _load_base(image_path: Path) -> Image.Image:
+    img = Image.open(image_path).convert("RGB")
+    ratio = DISPLAY_WIDTH / img.width
+    return img.resize((DISPLAY_WIDTH, max(1, round(img.height * ratio))),
+                      Image.Resampling.LANCZOS)
 
 def make_pixelated(image_path: Path, blocks: int) -> io.BytesIO:
     """Return a PNG (in memory) pixelated to `blocks` blocks wide.

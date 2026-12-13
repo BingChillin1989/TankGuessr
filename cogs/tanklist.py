@@ -76,6 +76,7 @@ class TankList(commands.Cog):
         app_commands.Choice(name="Total images", value="images"),
     ])
     @app_commands.guild_only()
+    @app_commands.checks.cooldown(1, 4.0, key=lambda i: (i.guild_id, i.user.id))
     async def tanklist(self, interaction: discord.Interaction, show: str = "rate"):
         await interaction.response.defer()   # answer Discord first
 

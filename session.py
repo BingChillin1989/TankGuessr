@@ -21,6 +21,7 @@ class GameSession:
         self.message = None
         self.timer_task = None
         self.finished = False
+        self.filters = {}
         self.view = RevealView(self)  # created last: it reads self.autoplay_on
 
     @property
@@ -32,7 +33,7 @@ class GameSession:
     async def start(self, interaction: discord.Interaction | None = None):
         """Send the first image. Uses the command's reply if there is one,
         otherwise posts straight to the channel (autoplay)."""
-        buffer = make_pixelated(self.game.image_path, self.game.blocks)
+        buffer = await asyncio.to_thread(make_pixelated, self.game.image_path, self.game.blocks)
         file = discord.File(buffer, filename=f"tank_{self.game.blocks}.png")
         kwargs = dict(
             content="**Which tank is this?** Type your guess in chat!",
@@ -93,7 +94,7 @@ class GameSession:
 
     async def show(self, interaction: discord.Interaction, blocks: int):
         """Swap the image on the message the button was pressed on."""
-        buffer = make_pixelated(self.game.image_path, blocks)
+        buffer = await asyncio.to_thread(make_pixelated, self.game.image_path, blocks)
         file = discord.File(buffer, filename=f"tank_{blocks}.png")
         await interaction.response.edit_message(attachments=[file], view=self.view)
 
@@ -101,7 +102,7 @@ class GameSession:
         """Edit the original message to show the full image and greyed buttons."""
         if not self.message:
             return
-        buffer = make_pixelated(self.game.image_path, 0)
+        buffer = await asyncio.to_thread(make_pixelated, self.game.image_path, 0)
         file = discord.File(buffer, filename="tank_full.png")
         try:
             await self.message.edit(attachments=[file], view=self.view)
@@ -200,5 +201,8 @@ class GameSession:
         )
 
         await self.show_full_image()
-        await message.reply(embed=embed)
+        try:
+            await message.reply(embed=embed)
+        except discord.HTTPException:       # message deleted, or no reply permission
+            await self.safe_send(embed=embed)
         await self.on_end(self, False)

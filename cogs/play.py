@@ -1,6 +1,8 @@
 import asyncio
 import json
 import random
+import logging
+log = logging.getLogger(__name__)
 
 import discord
 from discord import app_commands
@@ -20,6 +22,9 @@ class Play(commands.Cog):
     @commands.Cog.listener()
     async def on_message(self, message: discord.Message):
         if message.author.bot or message.guild is None:
+            return
+        
+        if message.author.bot or message.guild is None or len(message.content) > 100:
             return
 
         session = self.bot.games.get(message.channel.id)
@@ -47,7 +52,7 @@ class Play(commands.Cog):
         try:
             tanks = cached_tanks()
         except (FileNotFoundError, json.JSONDecodeError) as e:
-            print(f"Error loading tanklist.json: {e}")
+            log.error("Error loading tanklist.json: %s", e)
             await say("Couldn't read `tanklist.json`. Check the console.")
             self.bot.autoplay.pop(channel.id, None)
             return False
@@ -65,8 +70,6 @@ class Play(commands.Cog):
             return False
 
         chosen = random.choice(tanks)
-        print(f"Chosen tank: {chosen['name']}")  # for testing; remove later
-
         session = GameSession(Game(chosen), channel, self.bot, self.on_round_end)
         session.filters = filters   # remembered so autoplay keeps the same mode
         await session.start(interaction)
@@ -100,7 +103,10 @@ class Play(commands.Cog):
         # Things may have changed during the wait
         if channel.id not in autoplay or channel.id in self.bot.games:
             return
-        await self.start_round(channel, filters=session.filters)
+        try:
+            await self.start_round(channel, filters=session.filters)
+        except discord.HTTPException:       # lost access to the channel
+            autoplay.pop(channel.id, None)
 
     async def _suggest(self, field: str, current: str):
         try:
@@ -125,6 +131,13 @@ class Play(commands.Cog):
                    nation: Optional[str] = None,
                    era: Optional[str] = None,
                    tank_type: Optional[str] = None):
+        needed = ("send_messages", "embed_links", "attach_files", "read_message_history")
+        missing = [p for p in needed if not getattr(interaction.app_permissions, p)]
+        if missing:
+            await interaction.response.send_message(
+                "I'm missing permissions in this channel: " + ", ".join(missing),
+                ephemeral=True)
+            return
         if interaction.channel_id in self.bot.games:
             await interaction.response.send_message(
                 "A game is already running in this channel!", ephemeral=True

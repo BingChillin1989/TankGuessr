@@ -1126,5 +1126,85 @@
     "nation": ["United States"],
     "type": ["Tank Destroyer"],
     "era": "WW2"
+  },
+  {
+    "name": "Ram I",
+    "prefix": "ram1",
+    "aliases": ["ram 1"],
+    "nation": ["Canada"],
+    "type": ["Cavalry Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Ram II",
+    "prefix": "ram2",
+    "aliases": ["ram 2"],
+    "nation": ["Canada"],
+    "type": ["Cavalry Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Sexton",
+    "prefix": "sexton",
+    "aliases": ["sex"],
+    "nation": ["Canada"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Valentine I/II/IV/VI/VII",
+    "prefix": "valentine12",
+    "aliases": ["valentine I", "valentine II", "valentine IV", "valentine VI", "valentine VII", "valentine 1", "valentine 2", "valentine 4", "valentine 6", "valentine 7"],
+    "nation": ["United Kingdom"],
+    "type": ["Infantry Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Valentine III/V",
+    "prefix": "valentine35",
+    "aliases": ["valentine III", "valentine V", "valentine 3", "valentine 5"],
+    "nation": ["United Kingdom"],
+    "type": ["Infantry Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Valentine IX/X",
+    "prefix": "valentine910",
+    "aliases": ["valentine IX", "valentine 9", "valentine X", "valentine 10"],
+    "nation": ["United Kingdom"],
+    "type": ["Infantry Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Valentine XI",
+    "prefix": "valentine11",
+    "aliases": ["valentine XI", "valentine 11"],
+    "nation": ["United Kingdom"],
+    "type": ["Infantry Tank", "Medium Tank"],
+    "era": "WW2"
+  },
+  {
+    "name": "Archer",
+    "prefix": "archer",
+    "aliases": [],
+    "nation": ["United Kingdom"],
+    "type": ["Tank Destroyer"],
+    "era": "WW2"
+  },
+  {
+    "name": "Bishop",
+    "prefix": "bishop",
+    "aliases": [],
+    "nation": ["United Kingdom"],
+    "type": ["SPG"],
+    "era": "WW2"
+  },
+  {
+    "name": "Valiant",
+    "prefix": "valiant",
+    "aliases": [],
+    "nation": ["United Kingdom"],
+    "type": ["Infantry Tank", "Medium Tank"],
+    "era": "WW2"
   }
 ]
