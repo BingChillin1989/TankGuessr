@@ -82,7 +82,7 @@ You can exercise your rights by contacting us using the details in the Contact s
 ### Additional information for individuals in the EU/EEA or UK (GDPR)
 If you are located in the European Economic Area or the United Kingdom, we process your personal data only when we have a valid legal basis, such as your consent, our legitimate interests, to perform a contract with you, or to comply with a legal obligation.
 
-    The legal basis for each purpose:
+The legal basis for each purpose:
 
 | Purpose | Legal basis (GDPR Art. 6(1)) |
 |---|---|
