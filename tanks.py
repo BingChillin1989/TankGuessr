@@ -1,13 +1,49 @@
 import json
+import logging
 import re
 import unicodedata
-import discord
-
 from pathlib import Path
+
+from discord.utils import escape_markdown
+
 from config import IMAGE_DIR, TANKS_FILE
 
-IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+log = logging.getLogger(__name__)
 
+IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+_NUMBERED = re.compile(r"(.*?)(?:\s*\((\d+)\))?")   # "tiger1 (2)" -> "tiger1", "2"
+
+# Letters that don't decompose into base letter + accent
+SPECIAL_CHARS = str.maketrans({
+    "ß": "ss", "ø": "o", "æ": "ae", "œ": "oe",
+    "ł": "l", "đ": "d", "ð": "d", "þ": "th",
+})
+SYMBOL_WORDS = {"*": "star", "+": "plus"}
+
+
+# ----- text helpers -----
+
+def normalize(text: str) -> str:
+    """Lowercase, remove accents, strip spaces/punctuation.
+    'Königstiger' -> 'konigstiger', 'Mark V**' -> 'markvstarstar'."""
+    for symbol, word in SYMBOL_WORDS.items():
+        text = text.replace(symbol, word)
+    text = text.casefold().translate(SPECIAL_CHARS)
+    text = unicodedata.normalize("NFKD", text)
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    return re.sub(r"[\W_]+", "", text)
+
+
+def as_list(value) -> list[str]:
+    """Turn None, 'USSR', or ['USA', 'Germany'] into a list."""
+    if value is None:
+        return []
+    if isinstance(value, str):
+        return [value]
+    return list(value)
+
+
+# ----- loading -----
 
 def list_image_files() -> list[str]:
     return [f.name for f in IMAGE_DIR.iterdir()
@@ -15,38 +51,36 @@ def list_image_files() -> list[str]:
 
 
 def find_images(prefix: str, files: list[str] | None = None) -> list[str]:
-    """All files named <prefix>.ext, <prefix> (1).ext, ... Pass `files` to avoid re-reading the folder."""
+    """All files named <prefix>.ext, <prefix> (1).ext, ...
+    Pass `files` to avoid listing the folder again."""
     wanted = normalize(prefix)
     found = []
     for name in (files if files is not None else list_image_files()):
-        m = re.fullmatch(r"(.*?)(?:\s*\((\d+)\))?", Path(name).stem)
-        if normalize(m.group(1)) == wanted:
-            found.append((int(m.group(2) or 0), name))
+        base, number = _NUMBERED.fullmatch(Path(name).stem).groups()
+        if normalize(base) == wanted:
+            found.append((int(number or 0), name))
     return [name for _, name in sorted(found)]
 
 
 def load_tanks() -> list[dict]:
-    """Read tanks.json and return only entries with at least one existing image."""
+    """Read tanklist.json and return only entries with at least one existing image."""
     with open(TANKS_FILE, encoding="utf-8") as f:
         tanks = json.load(f)
 
     files = list_image_files()
     valid = []
     for tank in tanks:
-        names = tank.get("images") or tank.get("image") or []
-        if isinstance(names, str):
-            names = [names]  # a single filename becomes a one-item list
-
-        # NEW: find images by prefix (or by the tank's name if nothing is listed)
+        names = list(dict.fromkeys(tank.get("images", [])))   # drops duplicates
         if tank.get("prefix") or not names:
             prefix = tank.get("prefix") or tank["name"]
-            names = names + [n for n in find_images(prefix) if n not in names]
+            names += [n for n in find_images(prefix, files) if n not in names]
 
-        existing = [n for n in names if (IMAGE_DIR / n).is_file()]
-
+        existing = []
         for n in names:
-            if n not in existing:
-                print(f"Warning: image missing for {tank['name']}: {n}")
+            if (IMAGE_DIR / n).is_file():
+                existing.append(n)
+            else:
+                log.warning("Image missing for %s: %s", tank["name"], n)
 
         if existing:
             tank["images"] = existing
@@ -59,33 +93,16 @@ _cache = {"stamp": None, "tanks": []}
 
 
 def cached_tanks() -> list[dict]:
-    """Same result as load_tanks(), but only re-reads when the JSON file
-    or the images folder has changed since the last load."""
+    """load_tanks(), but only re-reads when the JSON file or the images
+    folder has changed since the last load."""
     stamp = (TANKS_FILE.stat().st_mtime_ns, IMAGE_DIR.stat().st_mtime_ns)
     if stamp != _cache["stamp"]:
         _cache["tanks"] = load_tanks()
         _cache["stamp"] = stamp
     return _cache["tanks"]
 
-# Letters that don't decompose into base letter + accent
-SPECIAL_CHARS = str.maketrans({
-    "ß": "ss", "ø": "o", "æ": "ae", "œ": "oe",
-    "ł": "l", "đ": "d", "ð": "d", "þ": "th",
-})
 
-SYMBOL_WORDS = {"*": "star", "+": "plus"}
-
-
-def normalize(text: str) -> str:
-    """Lowercase, remove accents, strip spaces/punctuation.
-    'Königstiger' -> 'konigstiger', 'Mark V**' -> 'markvstarstar'."""
-    for symbol, word in SYMBOL_WORDS.items():
-        text = text.replace(symbol, word)
-    text = text.casefold().translate(SPECIAL_CHARS)
-    text = unicodedata.normalize("NFKD", text)
-    text = "".join(c for c in text if not unicodedata.combining(c))
-    return re.sub(r"[\W_]+", "", text)
-
+# ----- guessing and display -----
 
 def is_correct_guess(guess: str, tank: dict) -> bool:
     guess = normalize(guess)
@@ -106,22 +123,14 @@ def primary_type(tank: dict) -> str | None:
 def describe(tank: dict) -> str:
     """Text like: **StuG III** (Germany), Assault Gun"""
     nation = " / ".join(as_list(tank.get("nation"))) or "Unknown"
-    name = discord.utils.escape_markdown(tank["name"])
-    text = f"**{name}** ({nation})"
+    text = f"**{escape_markdown(tank['name'])}** ({nation})"
     tank_type = primary_type(tank)
     if tank_type:
         text += f", {tank_type}"
     return text
 
 
-def as_list(value) -> list[str]:
-    """Turn None, 'USSR', or ['USA', 'Germany'] into a list."""
-    if value is None:
-        return []
-    if isinstance(value, str):
-        return [value]
-    return list(value)
-
+# ----- filtering -----
 
 def filter_tanks(tanks: list[dict], nation: str | None = None,
                  tank_type: str | None = None, era: str | None = None) -> list[dict]:
@@ -138,5 +147,5 @@ def filter_tanks(tanks: list[dict], nation: str | None = None,
 
 
 def all_values(tanks: list[dict], field: str) -> list[str]:
-    """Every distinct nation/type in the list, for menus and autocomplete."""
+    """Every distinct nation/type/era in the list, for autocomplete."""
     return sorted({v for t in tanks for v in as_list(t.get(field))})

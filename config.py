@@ -1,7 +1,6 @@
 import os
 from pathlib import Path
 
-import discord
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -10,11 +9,11 @@ TOKEN = os.getenv("DISCORD_TOKEN")
 if TOKEN is None:
     raise RuntimeError("DISCORD_TOKEN not found. Check your .env file.")
 
-_guild = os.getenv("TEST_GUILD_ID")
-TEST_GUILD = discord.Object(id=int(_guild)) if _guild else None
+BASE_DIR = Path(__file__).resolve().parent
+TANKS_FILE = BASE_DIR / "tanklist.json"
+IMAGE_DIR = BASE_DIR / "images"
+DB_PATH = BASE_DIR / "scores.db"
 
-TANKS_FILE = Path("tanklist.json")
-IMAGE_DIR = Path("images")
 DISPLAY_WIDTH = 640  # all images are scaled to this width
 STAGES = [48, 64, 96, 128, 192]
 ROUND_TIMEOUT = 120          # seconds a round lasts

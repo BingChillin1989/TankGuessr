@@ -1,25 +1,31 @@
-import traceback
+import logging
 
 import discord
 from discord import app_commands
 from discord.ext import commands
-from tanks import cached_tanks
 
 import config
 import database
+from tanks import cached_tanks
+
+log = logging.getLogger(__name__)
 
 intents = discord.Intents.default()
 intents.message_content = True  # needed to read guesses
 
-EXTENSIONS = ["cogs.ping", "cogs.play", "cogs.scores", "cogs.inspect", "cogs.tanklist", "cogs.admin"]
+EXTENSIONS = [
+    "cogs.ping", "cogs.play", "cogs.scores",
+    "cogs.inspect", "cogs.tanklist", "cogs.admin",
+]
 
 
 class TankBot(commands.Bot):
     def __init__(self):
         super().__init__(
-            command_prefix=commands.when_mentioned,  # we only use slash commands
+            command_prefix=commands.when_mentioned,  # slash commands only
             intents=intents,
             help_command=None,
+            max_messages=None,  # the message cache is never used; saves RAM
         )
         self.games = {}     # channel ID -> active GameSession
         self.autoplay = {}  # channel ID -> unanswered rounds in a row
@@ -31,15 +37,16 @@ class TankBot(commands.Bot):
         try:
             cached_tanks()
         except (FileNotFoundError, ValueError) as e:
-            print(f"Tank list not loaded: {e}")
+            log.error("Tank list not loaded: %s", e)
 
-    async def on_guild_remove(self, guild: discord.Guild):database.delete_guild(guild.id)
+    async def on_ready(self):
+        log.info("Logged in as %s (ID: %s)", self.user, self.user.id)
+
+    async def on_guild_remove(self, guild: discord.Guild):
+        database.delete_guild(guild.id)
 
 
 bot = TankBot()
-@bot.event
-async def on_ready():
-    print(f"Logged in as {bot.user} (ID: {bot.user.id})")
 
 
 @bot.tree.error
@@ -47,8 +54,7 @@ async def on_app_command_error(interaction: discord.Interaction, error):
     if isinstance(error, app_commands.CommandOnCooldown):
         text = f"Slow down! Try again in {error.retry_after:.0f}s."
     else:
-        # Print the full error in the terminal so you can still debug it
-        traceback.print_exception(type(error), error, error.__traceback__)
+        log.error("Command error", exc_info=error)
         text = "Something went wrong. Please try again."
 
     try:
@@ -60,5 +66,6 @@ async def on_app_command_error(interaction: discord.Interaction, error):
     except discord.NotFound:
         pass   # the interaction expired, so there's nobody to reply to
 
+
 if __name__ == "__main__":
-    bot.run(config.TOKEN)
+    bot.run(config.TOKEN, root_logger=True)

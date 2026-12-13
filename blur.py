@@ -5,9 +5,11 @@ from PIL import Image
 from functools import lru_cache
 from config import DISPLAY_WIDTH
 
-@lru_cache(maxsize=32)
+@lru_cache(maxsize=16)
 def _load_base(image_path: Path) -> Image.Image:
-    img = Image.open(image_path).convert("RGB")
+    with Image.open(image_path) as img:
+        img.draft("RGB", (DISPLAY_WIDTH, DISPLAY_WIDTH))   # JPEGs decode at a smaller size
+        img = img.convert("RGB")
     ratio = DISPLAY_WIDTH / img.width
     return img.resize((DISPLAY_WIDTH, max(1, round(img.height * ratio))),
                       Image.Resampling.LANCZOS)

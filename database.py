@@ -1,8 +1,6 @@
 import sqlite3
 from contextlib import contextmanager
-from pathlib import Path
-
-DB_PATH = Path("scores.db")
+from config import DB_PATH
 
 
 @contextmanager
@@ -17,10 +15,8 @@ def connect():
 
 
 def init_db():
-    """Create the tables, and add any columns that older databases lack."""
+    """Create the tables if they don't exist yet."""
     with connect() as conn:
-        conn.execute("PRAGMA journal_mode=WAL")   # readers don't block writers
-        conn.execute("CREATE INDEX IF NOT EXISTS idx_scores_rank ON scores (guild_id, points DESC)")
         conn.execute("""
             CREATE TABLE IF NOT EXISTS scores (
                 guild_id   INTEGER NOT NULL,
@@ -33,6 +29,7 @@ def init_db():
                 PRIMARY KEY (guild_id, user_id)
             )
         """)
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_scores_rank ON scores (guild_id, points DESC)")
 
         # Which tanks each player has guessed (one row per player per tank)
         conn.execute("""
@@ -98,6 +95,14 @@ def add_win(guild_id: int, user_id: int, points: int, seconds: float, tank_name:
         )
 
 
+def _rank(conn, guild_id: int, points: int) -> int:
+    """1 + the number of players in the server with more points."""
+    return conn.execute(
+        "SELECT COUNT(*) + 1 FROM scores WHERE guild_id = ? AND points > ?",
+        (guild_id, points),
+    ).fetchone()[0]
+
+
 def get_profile(guild_id: int, user_id: int):
     """Return a dict of a player's stats, or None if they've never won."""
     with connect() as conn:
@@ -110,10 +115,7 @@ def get_profile(guild_id: int, user_id: int):
             return None
         points, wins, best_time, total_time, timed_wins = row
 
-        rank = conn.execute(
-            "SELECT COUNT(*) + 1 FROM scores WHERE guild_id = ? AND points > ?",
-            (guild_id, points),
-        ).fetchone()[0]
+        rank = _rank(conn, guild_id, points)
 
         total_players = conn.execute(
             "SELECT COUNT(*) FROM scores WHERE guild_id = ?",
@@ -151,10 +153,7 @@ def get_standing(guild_id: int, user_id: int):
             return None
         points = row[0]
 
-        rank = conn.execute(
-            "SELECT COUNT(*) + 1 FROM scores WHERE guild_id = ? AND points > ?",
-            (guild_id, points),
-        ).fetchone()[0]
+        rank = _rank(conn, guild_id, points)
 
         above = conn.execute(
             "SELECT MIN(points) FROM scores WHERE guild_id = ? AND points > ?",
